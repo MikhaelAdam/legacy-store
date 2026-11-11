@@ -1,4 +1,6 @@
-package com.binus.legacystore;
+package com.binus.legacystore.managers;
+
+import com.binus.legacystore.*;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -8,13 +10,25 @@ import java.util.Map;
 public class OrderManager {
 
     public List<Order> orders = new ArrayList<>();
-    public List<Customer> customers = new ArrayList<>();
-    public List<Product> products = new ArrayList<>();
 
     private int nextOrderId = 1001;
 
     private EmailService emailService = new EmailService();
     private Logger logger = new Logger("[ORDER]");
+    private static volatile OrderManager instance;
+    private final CustomerManager customerManager = CustomerManager.getInstance();
+    private final ProductManager productManager = ProductManager.getInstance();
+
+    public static OrderManager getInstance() {
+        if (instance == null) {
+            synchronized (OrderManager.class) {
+                if (instance == null) {
+                    instance = new OrderManager();
+                }
+            }
+        }
+        return instance;
+    }
 
     public Order createOrder(int customerId,
                              Map<Integer, Integer> productQuantities,
@@ -24,13 +38,7 @@ public class OrderManager {
                              boolean isGift,
                              String giftMessage) {
 
-        Customer customer = null;
-        for (Customer c : customers) {
-            if (c.id == customerId) {
-                customer = c;
-                break;
-            }
-        }
+        Customer customer = customerManager.findCustomer(customerId);
         if (customer == null) {
             logger.log("ERROR: Customer not found: " + customerId);
             return null;
@@ -52,7 +60,7 @@ public class OrderManager {
             int quantity = entry.getValue();
 
             Product product = null;
-            for (Product p : products) {
+            for (Product p : productManager.getAllProducts()) {
                 if (p.productId == productId) {
                     product = p;
                     break;
@@ -157,7 +165,7 @@ public class OrderManager {
 
         if (!paymentSuccess) {
             for (OrderItem item : order.items) {
-                for (Product p : products) {
+                for (Product p : productManager.getAllProducts()) {
                     if (p.productId == item.productId) {
                         p.stockQuantity += item.quantity;
                         break;
@@ -191,27 +199,9 @@ public class OrderManager {
         return order;
     }
 
-    public void addCustomer(Customer c) {
-        customers.add(c);
-    }
 
-    public void addProduct(Product p) {
-        products.add(p);
-    }
 
-    public Customer findCustomer(int customerId) {
-        for (Customer c : customers) {
-            if (c.id == customerId) return c;
-        }
-        return null;
-    }
 
-    public Product findProduct(int productId) {
-        for (Product p : products) {
-            if (p.productId == productId) return p;
-        }
-        return null;
-    }
 
     public Order findOrder(int orderId) {
         for (Order o : orders) {
@@ -232,13 +222,13 @@ public class OrderManager {
         }
 
         for (OrderItem item : order.items) {
-            Product p = findProduct(item.productId);
+            Product p =  productManager.findProduct(item.productId);
             if (p != null) {
                 p.stockQuantity += item.quantity;
             }
         }
 
-        Customer c = findCustomer(order.customerId);
+        Customer c = customerManager.findCustomer(order.customerId);
         if (c != null) {
             c.totalSpent -= order.total;
         }
@@ -258,7 +248,7 @@ public class OrderManager {
         order.status = "SHIPPED";
         order.trackingNumber = trackingNumber;
         order.shippedDate = new java.util.Date();
-        Customer c = findCustomer(order.customerId);
+        Customer c = customerManager.findCustomer(order.customerId);
         if (c != null) {
             emailService.sendShipmentNotification(c, order);
         }
@@ -269,23 +259,7 @@ public class OrderManager {
         return orders;
     }
 
-    public List<Customer> getAllCustomers() {
-        return customers;
-    }
 
-    public List<Product> getAllProducts() {
-        return products;
-    }
 
-    public double getCustomerTotalSpent(int customerId) {
-        Customer c = findCustomer(customerId);
-        if (c == null) return 0;
-        double total = 0;
-        for (Order o : orders) {
-            if (o.customerId == customerId && !o.status.equals("CANCELLED")) {
-                total += o.total;
-            }
-        }
-        return total;
-    }
+
 }
