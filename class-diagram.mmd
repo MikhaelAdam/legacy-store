@@ -1,0 +1,219 @@
+classDiagram
+    Product "*" *-- "1"  OrderManager : contains
+    Order "*" *-- "1"  OrderManager : contains
+    Customer "*" *-- "1"  OrderManager : contains
+    OrderItem "*" *-- "1" Order : contains
+    Logger --|> BaseNotifier
+    Logger --* PaymentProcessor
+    Product "*" *-- "1"  InventoryManager : contains
+    Customer .. > Order : places
+    Order .. > Product : contains
+    Order .. > Customer : belongs to
+    OrderManager .. > DiscountCalculator : uses
+    OrderManager .. > InventoryManager : uses
+    OrderManager .. > EmailService : uses
+    OrderManager .. > PaymentProcessor : uses
+    OrderManager .. > ReportGenerator : uses
+    OrderManager .. > ShippingCalculator : uses
+    OrderManager .. > Invoice : uses
+    OrderManager .. > Logger : uses
+    OrderManager .. > BaseNotifier : uses
+    OrderManager .. > OrderItem : uses
+    OrderManager .. > Order : uses
+    OrderManager .. > Customer : uses
+    OrderManager .. > Product : uses
+    class Product{
+        +int productId
+        +String name
+        +String description
+        +double price
+        +double weight
+        +int categoryCode
+        +int stockQuantity
+        +String supplierName
+        +String supplierContact
+        +String supplierAddress
+        +boolean isAvailable
+        +boolean isFeatured
+        +double discountPercent
+        +String warehouseLocation
+        +String oldSkuCode        
+        +Product()
+        +Product(int id, String name, double price, int categoryCode)
+        +Product(int id, String name, double price, int categoryCode, double weight, int stock)
+        +String getCategoryLabel()
+    }
+     class Order {
+         +int orderId
+         +int customerId
+         +Date orderDate
+
+         +List<OrderItem> items
+
+         +double subtotal
+         +double discount
+         +double shipping
+         +double tax
+         +double total
+
+         +String paymentType
+         +String shippingMethod
+         +String status
+
+         +boolean isGift
+         +String giftMessage
+         +String giftWrapType
+
+         +String trackingNumber
+         +Date shippedDate
+         +Date deliveredDate
+
+         +String couponCode
+
+         +String salesPersonId
+         +String internalNotes
+
+         +Order()
+    }
+    class OrderItem {
+
+        +int productId
+        +String productName
+        +int quantity
+        +double unitPrice
+        +double subtotal
+
+        +double itemDiscount
+        +String notes
+
+        +OrderItem()
+
+        +OrderItem(int productId, String productName, int quantity, double unitPrice)
+    }
+    class Customer {
+        +int id;
+        +String name;
+        +String email;
+        +String phoneNumber;
+
+        +String street;
+        +String city;
+        +String postalCode;
+        +String country;
+
+        +int customerType;
+
+        +double totalSpent;
+        +int yearJoined;
+        +boolean isActive;
+
+        +String notes;
+        +String referralSource;
+
+        +String taxId;
+        +String contactPerson;
+
+        +List<Integer> orderHistory = new ArrayList<>();
+
+        +Customer()
+
+        +Customer(int id, String name, String email, int customerType)
+
+        +String getCustomerTypeLabel()
+    }
+    class OrderManager {
+        +List<Order> orders
+        +List<Customer> customers
+        +List<Product> products
+
+        -int nextOrderId
+        -EmailService emailService
+        -Logger logger
+
+        +Order createOrder(int customerId, Map<Integer, Integer> productQuantities, String paymentType,String shippingMethod, String couponCode, boolean isGift, String giftMessage)
+        +void addCustomer(Customer c)
+        +void addProduct(Product p)
+        +Customer findCustomer(int customerId)
+        +Product findProduct(int productId)
+        +Order findOrder(int orderId)
+        +boolean cancelOrder(int orderId)
+        +shipOrder(int orderId, String trackingNumber)
+        +List<Order> getAllOrders()
+        +List<Customer> getAllCustomers()
+        +List<Product> getAllProducts()
+        +double getCustomerTotalSpent(int customerId)
+    }
+    class BaseNotifier{
+        -boolean scheduledDelivery = false
+        -long deliveryDelayMs = 0
+        +void notifyRecipient(String recipient, String content)
+        +boolean sendThroughChannel(String channel, String message)
+        +void scheduleDelivery(long delayMs)
+        +boolean isScheduled()
+    }
+    class Logger {
+        +static final int LEVEL_DEBUG = 0
+        +static final int LEVEL_INFO = 1
+        +static final int LEVEL_WARN = 2
+        +static final int LEVEL_ERROR = 3
+        -String prefix
+        +Logger()
+        +Logger(String prefix)
+        +void log(String message)
+        +void logWithLevel(int level, String message)
+        +void debug(String message)
+        +void warn(String message)
+        +void error(String message)
+        +void notifyRecipient(String recipient, String content) override
+        +boolean sendThroughChannel(String channel, String message) override
+    }
+    class EmailService{
+        - String smtpHost = "smtp.legacystore.com"
+        -int smtpPort = 587
+        -String fromAddress = "noreply@legacystore.com"
+        +void sendEmail(String to, String subject, String body)
+        +void sendOrderConfirmation(Customer customer, Order order)
+        +void sendShipmentNotification(Customer customer, Order order)
+    }
+    class DiscountCalculator {
+        +double calculateCustomerDiscount(Customer customer, double subtotal)
+        +double calculateCouponDiscount(String couponCode, double subtotal, Customer customer)
+        +double calculateTotalDiscount(Customer customer, double subtotal, String couponCode)
+        +boolean isCouponValid(String couponCode)
+    }
+    class InventoryManager{
+        -List<Product> products
+        +InventoryManager(List<Product> products)
+        +Product findById(int productId)
+        +boolean isInStock(int productId, int quantity)
+        +void reduceStock(int productId, int quantity)
+        +void restoreStock(int productId, int quantity)
+        +int getStockLevel(int productId)
+        +List<Product> getAllProducts()
+    }
+    class Invoice{
+        +String generateInvoice(Order order, Customer customer)
+        +String generateReceipt(Order order, Customer customer)
+    }
+    class PaymentProcessor{
+        -Logger logger
+        +String lastTransactionId
+        +boolean processPayment(String paymentType, Customer customer, double amount)
+        +boolean processCash(double amount)
+        +boolean processCreditCard(Customer customer, double amount)
+        +boolean processBankTransfer(Customer customer)
+        +boolean handleEWallet(double amount, Customer customer)
+        +boolean refundPayment(String paymentType, Customer customer, double amount)
+        +String getLastTransactionId()
+    }
+    class ReportGenerator{
+        +String generateSalesReport(List<Order> orders, List<Customer> customers)
+        +String generateCustomerReport(List<Customer> customers, List<Order> orders)
+        +String generateInventoryReport(List<Product> products)
+    }
+    class ShippingCalculator{
+        +double calculateShipping(String method, double totalWeight)
+        +double calculateShippingForOrder(Order order, java.util.List<Product> productCatalog)
+        +double calculateShippingDetailed(String method, double weight, String originCity, String destCity, String destCountry, boolean expedited, boolean insurance, double declaredValue)
+        +int getEstimatedDeliveryDays(String method)
+    }
