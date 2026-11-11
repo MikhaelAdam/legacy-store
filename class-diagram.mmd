@@ -1,25 +1,14 @@
 classDiagram
     Product "*" *-- "1"  OrderManager : contains
-    Order "*" *-- "1"  OrderManager : contains
+    Order "*" *--> "1"  OrderManager : contains
     Customer "*" *-- "1"  OrderManager : contains
     OrderItem "*" *-- "1" Order : contains
     Logger --|> BaseNotifier
     Logger --* PaymentProcessor
     Product "*" *-- "1"  InventoryManager : contains
-    Customer .. > Order : places
-    Order .. > Product : contains
-    Order .. > Customer : belongs to
-    OrderManager .. > DiscountCalculator : uses
-    OrderManager .. > InventoryManager : uses
     OrderManager .. > EmailService : uses
-    OrderManager .. > PaymentProcessor : uses
-    OrderManager .. > ReportGenerator : uses
-    OrderManager .. > ShippingCalculator : uses
-    OrderManager .. > Invoice : uses
-    OrderManager .. > Logger : uses
-    OrderManager .. > BaseNotifier : uses
+    OrderManager .. > Logger : contains
     OrderManager .. > OrderItem : uses
-    OrderManager .. > Order : uses
     OrderManager .. > Customer : uses
     OrderManager .. > Product : uses
     class Product{
