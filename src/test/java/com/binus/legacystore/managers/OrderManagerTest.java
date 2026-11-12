@@ -74,20 +74,20 @@ class OrderManagerTest {
     @Test
     void createOrder() {
         Order o = manager.findOrder(1001);
-        assertEquals(69, o.customerId);
+        assertEquals(1, o.customerId);
     }
 
     @Test
     void cancelOrder() {
         Order citraOrder = manager.findOrder(1002);
         assertNotNull(citraOrder);
-        assertTrue(!manager.cancelOrder(citraOrder.orderId));
+        assertTrue(manager.cancelOrder(citraOrder.orderId));
     }
 
     @Test
     void shipOrder() {
         Order bobOrder = manager.findOrder(1003);
         assertNotNull(bobOrder);
-        assertTrue(!manager.shipOrder(bobOrder.orderId, "JNE12345678"));
+        assertTrue(manager.shipOrder(bobOrder.orderId, "JNE12345678"));
     }
 }

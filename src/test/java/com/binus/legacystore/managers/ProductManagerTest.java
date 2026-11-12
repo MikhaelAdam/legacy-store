@@ -11,7 +11,7 @@ class ProductManagerTest {
     void addProduct() {
         manager.addProduct(new Product(101, "Laptop Gaming X1", 18500000, 1, 2.5, 10));
         manager.addProduct(new Product(102, "Wireless Mouse",     350000, 1, 0.2, 50));
-        Product laptop = manager.findProduct(103);
+        Product laptop = manager.findProduct(101);
         assertNotNull(laptop);
     }
 }

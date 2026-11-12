@@ -18,6 +18,6 @@ class CustomerManagerTest {
         manager.addCustomer(alice);
 
         Customer c = manager.findCustomer(1);
-        assertEquals("Udin", c.name);
+        assertEquals("Alice Wijaya", c.name);
     }
 }
