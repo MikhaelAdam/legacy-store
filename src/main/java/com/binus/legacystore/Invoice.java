@@ -23,26 +23,17 @@ public class Invoice {
         sb.append("Date: ").append(order.orderDate).append("\n");
         sb.append("\n");
         sb.append("Bill To:\n");
-        sb.append("  ").append(customer.name).append("\n");
-        sb.append("  ").append(customer.email).append("\n");
-        sb.append("  ").append(customer.phoneNumber).append("\n");
+        sb.append("  ").append(customer.getName()).append("\n");
+        sb.append("  ").append(customer.getEmail()).append("\n");
+        sb.append("  ").append(customer.getPhoneNumber()).append("\n");
         sb.append("\n");
         sb.append("Shipping Address:\n");
-        sb.append("  ").append(customer.street).append("\n");
-        sb.append("  ").append(customer.city).append(", ").append(customer.postalCode).append("\n");
-        sb.append("  ").append(customer.country).append("\n");
+        sb.append("  ").append(customer.getStreet()).append("\n");
+        sb.append("  ").append(customer.getCity()).append(", ").append(customer.getPostalCode()).append("\n");
+        sb.append("  ").append(customer.getCountry()).append("\n");
         sb.append("----------------------------------------------------\n");
 
-        if (customer.customerType == 3) {
-            sb.append(">>> VIP CUSTOMER <<<\n");
-        } else if (customer.customerType == 2) {
-            sb.append(">>> MEMBER <<<\n");
-        } else if (customer.customerType == 4) {
-            sb.append(">>> CORPORATE CUSTOMER <<<\n");
-            if (customer.taxId != null) {
-                sb.append("Tax ID: ").append(customer.taxId).append("\n");
-            }
-        }
+        customer.getPrint(sb);
 
         sb.append("\n");
         sb.append(String.format("%-30s %5s %12s %12s\n", "Item", "Qty", "Unit Price", "Subtotal"));
@@ -94,7 +85,7 @@ public class Invoice {
         sb.append("====================================================\n");
         sb.append("Receipt #: RCP-").append(order.orderId).append("\n");
         sb.append("Date: ").append(order.orderDate).append("\n");
-        sb.append("Customer: ").append(customer.name).append("\n");
+        sb.append("Customer: ").append(customer.getName()).append("\n");
         sb.append("----------------------------------------------------\n");
         for (OrderItem item : order.items) {
             sb.append(item.productName)

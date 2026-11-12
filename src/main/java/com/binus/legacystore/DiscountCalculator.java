@@ -34,7 +34,7 @@ public class DiscountCalculator {
         } else if (couponCode.equals("FREESHIP")) {
             return 0;
         } else if (couponCode.equals("NEWUSER")) {
-            if (customer.yearJoined == java.util.Calendar.getInstance().get(java.util.Calendar.YEAR)) {
+            if (customer.getYearJoined() == java.util.Calendar.getInstance().get(java.util.Calendar.YEAR)) {
                 return subtotal * 0.15;
             }
             return 0;

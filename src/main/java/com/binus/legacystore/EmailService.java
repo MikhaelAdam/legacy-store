@@ -23,7 +23,7 @@ public class EmailService {
         String subject = "Order Confirmation #" + order.orderId;
 
         StringBuilder body = new StringBuilder();
-        body.append("Dear ").append(customer.name).append(",\n\n");
+        body.append("Dear ").append(customer.getName()).append(",\n\n");
         body.append("Thank you for your order!\n\n");
         body.append("Order #: ").append(order.orderId).append("\n");
         body.append("Date: ").append(order.orderDate).append("\n");
@@ -48,26 +48,26 @@ public class EmailService {
         body.append("Payment Method: ").append(order.paymentType).append("\n");
         body.append("Shipping Method: ").append(order.shippingMethod).append("\n");
         body.append("Shipping To:\n");
-        body.append("  ").append(customer.street).append("\n");
-        body.append("  ").append(customer.city).append(", ").append(customer.postalCode).append("\n");
-        body.append("  ").append(customer.country).append("\n");
+        body.append("  ").append(customer.getStreet()).append("\n");
+        body.append("  ").append(customer.getCity()).append(", ").append(customer.getPostalCode()).append("\n");
+        body.append("  ").append(customer.getCountry()).append("\n");
         if (order.isGift) {
             body.append("\nGift Message: ").append(order.giftMessage).append("\n");
         }
         body.append("\nBest regards,\nLegacy Store Team");
 
-        sendEmail(customer.email, subject, body.toString());
+        sendEmail(customer.getEmail(), subject, body.toString());
     }
 
     public void sendShipmentNotification(Customer customer, Order order) {
         String subject = "Your Order #" + order.orderId + " Has Shipped";
         StringBuilder body = new StringBuilder();
-        body.append("Dear ").append(customer.name).append(",\n\n");
+        body.append("Dear ").append(customer.getName()).append(",\n\n");
         body.append("Your order has shipped!\n\n");
         body.append("Order #: ").append(order.orderId).append("\n");
         body.append("Tracking Number: ").append(order.trackingNumber).append("\n");
         body.append("Shipping Method: ").append(order.shippingMethod).append("\n\n");
         body.append("Best regards,\nLegacy Store Team");
-        sendEmail(customer.email, subject, body.toString());
+        sendEmail(customer.getEmail(), subject, body.toString());
     }
 }

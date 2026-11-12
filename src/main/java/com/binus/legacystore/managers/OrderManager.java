@@ -49,7 +49,7 @@ public class OrderManager {
             logger.log("ERROR: Customer not found: " + customerId);
             return null;
         }
-        if (!customer.isActive) {
+        if (!customer.isActive()) {
             logger.log("ERROR: Customer is inactive");
             return null;
         }
@@ -129,7 +129,7 @@ public class OrderManager {
             } else if (couponCode.equals("FREESHIP")) {
                 // free shipping handled below
             } else if (couponCode.equals("NEWUSER")) {
-                if (customer.yearJoined == Calendar.getInstance().get(Calendar.YEAR)) {
+                if (customer.getYearJoined() == Calendar.getInstance().get(Calendar.YEAR)) {
                     discount += subtotal * 0.15;
                 }
             }
@@ -194,21 +194,16 @@ public class OrderManager {
         order.isGift = isGift;
         order.giftMessage = giftMessage;
 
-        customer.totalSpent += total;
-        customer.orderHistory.add(order.orderId);
+        customer.setTotalSpent(customer.getTotalSpent() + total);
+        customer.getOrderHistory().add(order.orderId);
 
         orders.add(order);
 
         emailService.sendOrderConfirmation(customer, order);
 
-        logger.log("Order created: " + order.orderId + " for " + customer.name);
+        logger.log("Order created: " + order.orderId + " for " + customer.getName());
         return order;
     }
-
-
-
-
-
     public Order findOrder(int orderId) {
         for (Order o : orders) {
             if (o.orderId == orderId) return o;
@@ -236,7 +231,7 @@ public class OrderManager {
 
         Customer c = customerManager.findCustomer(order.customerId);
         if (c != null) {
-            c.totalSpent -= order.total;
+            c.setTotalSpent(c.getTotalSpent() - order.total);
         }
 
         order.status = "CANCELLED";
@@ -264,7 +259,6 @@ public class OrderManager {
     public ArrayList<Order> getAllOrders() {
         return new ArrayList<>(orders);
     }
-
 
     public double getCustomerTotalSpent(int customerId) {
         Customer c = customerManager.findCustomer(customerId);

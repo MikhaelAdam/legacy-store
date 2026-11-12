@@ -2,6 +2,7 @@ package com.binus.legacystore;
 
 import com.binus.legacystore.entities.Customer;
 
+// For the new features
 public class PaymentProcessor {
 
     private Logger logger = new Logger("[PAY]");
@@ -29,7 +30,7 @@ public class PaymentProcessor {
     }
 
     public boolean processCreditCard(Customer customer, double amount) {
-        logger.log("Processing CREDIT_CARD payment for " + customer.name + " of Rp " + amount);
+        logger.log("Processing CREDIT_CARD payment for " + customer.getName() + " of Rp " + amount);
         if (amount > 100000000) {
             logger.log("Amount exceeds credit card limit");
             return false;
@@ -38,12 +39,12 @@ public class PaymentProcessor {
     }
 
     public boolean processBankTransfer(Customer customer) {
-        logger.log("Processing BANK_TRANSFER for " + customer.name);
+        logger.log("Processing BANK_TRANSFER for " + customer.getName());
         return true;
     }
 
     public boolean handleEWallet(double amount, Customer customer) {
-        logger.log("Handling E_WALLET payment of Rp " + amount + " for " + customer.name);
+        logger.log("Handling E_WALLET payment of Rp " + amount + " for " + customer.getName());
         if (amount > 20000000) {
             logger.log("Amount exceeds e-wallet limit");
             return false;

@@ -71,7 +71,7 @@ public class ReportGenerator {
         int corporateCount = 0;
 
         for (Customer c : customers) {
-            if (c.isActive) activeCustomers++;
+            if (c.isActive()) activeCustomers++;
             if (c.customerType == 1) regularCount++;
             else if (c.customerType == 2) memberCount++;
             else if (c.customerType == 3) vipCount++;
@@ -88,9 +88,9 @@ public class ReportGenerator {
         sb.append("Customer List:\n");
         sb.append("----------------------------------------------------\n");
         for (Customer c : customers) {
-            sb.append(c.id).append(" - ").append(c.name);
+            sb.append(c.getId()).append(" - ").append(c.getName());
             sb.append(" (").append(c.getCustomerTypeLabel()).append(")");
-            sb.append(" - Spent: Rp ").append(c.totalSpent);
+            sb.append(" - Spent: Rp ").append(c.getTotalSpent());
             sb.append("\n");
         }
         sb.append("====================================================\n");

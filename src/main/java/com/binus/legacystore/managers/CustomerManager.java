@@ -1,7 +1,6 @@
 package com.binus.legacystore.managers;
 
 import com.binus.legacystore.entities.Customer;
-import com.binus.legacystore.entities.Order;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,6 +8,7 @@ import java.util.List;
 public class CustomerManager {
 
     public List<Customer> customers = new ArrayList<>();
+    private int nextCustomerID = 1;
     private static volatile CustomerManager instance;
 
     public static CustomerManager getInstance(){
@@ -29,7 +29,7 @@ public class CustomerManager {
     }
     public Customer findCustomer(int customerId) {
         for (Customer c : customers) {
-            if (c.id == customerId) return c;
+            if (c.getId() == customerId) return c;
         }
         return null;
     }

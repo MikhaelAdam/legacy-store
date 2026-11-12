@@ -3,7 +3,6 @@ package com.binus.legacystore.managers;
 import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
 import com.binus.legacystore.entities.Product;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -20,27 +19,27 @@ class OrderManagerTest {
     @BeforeEach
     void setup(){
         Customer alice = new Customer(1, "Alice Wijaya", "alice@example.com", 2);
-        alice.phoneNumber = "0812-3456-7890";
-        alice.street = "Jl. Sudirman No. 1";
-        alice.city = "Jakarta";
-        alice.postalCode = "10220";
-        alice.country = "Indonesia";
+        alice.setPhoneNumber("0812-3456-7890");
+        alice.setStreet("Jl. Sudirman No. 1");
+        alice.setCity("Jakarta");
+        alice.setPostalCode("10220");
+        alice.setCountry("Indonesia");
         customerManager.addCustomer(alice);
 
         Customer bob = new Customer(2, "Bob Santoso", "bob@example.com", 3);
-        bob.phoneNumber = "0813-1111-2222";
-        bob.street = "Jl. Thamrin No. 5";
-        bob.city = "Jakarta";
-        bob.postalCode = "10310";
-        bob.country = "Indonesia";
+        bob.setPhoneNumber("0813-1111-2222");
+        bob.setStreet("Jl. Thamrin No. 5");
+        bob.setCity("Jakarta");
+        bob.setPostalCode("10310");
+        bob.setCountry("Indonesia");
         customerManager.addCustomer(bob);
 
         Customer reguler = new Customer(4, "Citra Dewi", "citra@example.com", 1);
-        reguler.phoneNumber = "0856-7777-8888";
-        reguler.street = "Jl. Margonda Raya No. 100";
-        reguler.city = "Depok";
-        reguler.postalCode = "16424";
-        reguler.country = "Indonesia";
+        reguler.setPhoneNumber("0856-7777-8888");
+        reguler.setStreet("Jl. Margonda Raya No. 100");
+        reguler.setCity("Depok");
+        reguler.setPostalCode("16424");
+        reguler.setCountry("Indonesia");
         customerManager.addCustomer(reguler);
 
         productManager.addProduct(new Product(101, "Laptop Gaming X1", 18500000, 1, 2.5, 10));
