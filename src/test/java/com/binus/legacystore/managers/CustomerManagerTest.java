@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CustomerManagerTest {
-    CustomerManager manager = CustomerManager.getInstance();
+    private final CustomerManager manager = CustomerManager.getInstance();
     @Test
     void addCustomer() {
         Customer alice = new Customer(1, "Alice Wijaya", "alice@example.com", 2);

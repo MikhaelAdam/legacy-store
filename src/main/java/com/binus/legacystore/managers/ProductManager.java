@@ -10,14 +10,16 @@ public class ProductManager {
     private static volatile ProductManager instance;
 
     public static ProductManager getInstance(){
-        if (instance == null){
-            synchronized (ProductManager.class){
-                if (instance == null){
-                    return instance;
-                }
-            }
+        ProductManager result = instance;
+        if (result != null) {
+            return result;
         }
-        return instance;
+        synchronized (ProductManager.class){
+            if (instance == null){
+                instance = new ProductManager();
+            }
+            return instance;
+        }
     }
     public void addProduct(Product p) {
         products.add(p);

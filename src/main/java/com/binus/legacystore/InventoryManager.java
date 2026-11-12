@@ -4,6 +4,7 @@ import com.binus.legacystore.entities.Product;
 
 import java.util.List;
 
+// Still need to find out class purpose
 public class InventoryManager {
 
     private List<Product> products;

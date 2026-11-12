@@ -24,14 +24,16 @@ public class OrderManager {
     private final ProductManager productManager = ProductManager.getInstance();
 
     public static OrderManager getInstance() {
-        if (instance == null) {
-            synchronized (OrderManager.class) {
-                if (instance == null) {
-                    instance = new OrderManager();
-                }
-            }
+        OrderManager result = instance;
+        if (result != null) {
+            return result;
         }
-        return instance;
+        synchronized (OrderManager.class){
+            if (instance == null){
+                instance = new OrderManager();
+            }
+            return instance;
+        }
     }
 
     public Order createOrder(int customerId,
@@ -264,6 +266,16 @@ public class OrderManager {
     }
 
 
-
+    public double getCustomerTotalSpent(int customerId) {
+        Customer c = customerManager.findCustomer(customerId);
+        if (c == null) return 0;
+        double total = 0;
+        for (Order o : getAllOrders()) {
+            if (o.customerId == customerId && !o.status.equals("CANCELLED")) {
+                total += o.total;
+            }
+        }
+        return total;
+    }
 
 }
