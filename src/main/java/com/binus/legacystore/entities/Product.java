@@ -1,4 +1,4 @@
-package com.binus.legacystore;
+package com.binus.legacystore.entities;
 
 public class Product {
 

@@ -1,5 +1,9 @@
 package com.binus.legacystore;
 
+import com.binus.legacystore.entities.Order;
+import com.binus.legacystore.entities.OrderItem;
+import com.binus.legacystore.entities.Product;
+
 public class ShippingCalculator {
 
     public double calculateShipping(String method, double totalWeight) {

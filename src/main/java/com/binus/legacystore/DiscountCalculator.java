@@ -1,5 +1,7 @@
 package com.binus.legacystore;
 
+import com.binus.legacystore.entities.Customer;
+
 public class DiscountCalculator {
 
     public double calculateCustomerDiscount(Customer customer, double subtotal) {

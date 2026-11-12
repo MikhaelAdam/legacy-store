@@ -1,5 +1,7 @@
 package com.binus.legacystore;
 
+import com.binus.legacystore.entities.Product;
+
 import java.util.List;
 
 public class InventoryManager {

@@ -1,4 +1,4 @@
-package com.binus.legacystore;
+package com.binus.legacystore.entities;
 
 import java.util.ArrayList;
 import java.util.List;

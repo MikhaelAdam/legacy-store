@@ -1,6 +1,10 @@
 package com.binus.legacystore;
 
+import com.binus.legacystore.entities.Customer;
+import com.binus.legacystore.entities.Order;
+import com.binus.legacystore.entities.Product;
 import com.binus.legacystore.managers.OrderManager;
+import com.binus.legacystore.managers.StoreManager;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -8,7 +12,7 @@ import java.util.Map;
 public class Main {
 
     public static void main(String[] args) {
-        OrderManager manager = new OrderManager();
+        StoreManager manager = new StoreManager();
 
         Customer alice = new Customer(1, "Alice Wijaya", "alice@example.com", 2);
         alice.phoneNumber = "0812-3456-7890";
@@ -91,8 +95,8 @@ public class Main {
         }
 
         ReportGenerator rg = new ReportGenerator();
-        System.out.println(rg.generateSalesReport(manager.getAllOrders(), manager.getAllCustomers()));
-        System.out.println(rg.generateCustomerReport(manager.getAllCustomers(), manager.getAllOrders()));
-        System.out.println(rg.generateInventoryReport(manager.getAllProducts()));
+        System.out.println(rg.generateSalesReport(manager.getOrders(), manager.getCustomers()));
+        System.out.println(rg.generateCustomerReport(manager.getCustomers(), manager.getOrders()));
+        System.out.println(rg.generateInventoryReport(manager.getProducts()));
     }
 }

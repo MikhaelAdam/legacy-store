@@ -1,5 +1,9 @@
 package com.binus.legacystore;
 
+import com.binus.legacystore.entities.Customer;
+import com.binus.legacystore.entities.Order;
+import com.binus.legacystore.entities.OrderItem;
+
 public class EmailService {
 
     private String smtpHost = "smtp.legacystore.com";

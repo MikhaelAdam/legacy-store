@@ -1,6 +1,6 @@
 package com.binus.legacystore.managers;
 
-import com.binus.legacystore.Product;
+import com.binus.legacystore.entities.Product;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +29,7 @@ public class ProductManager {
         }
         return null;
     }
-    public List<Product> getAllProducts() {
+    public ArrayList<Product> getAllProducts() {
         return new ArrayList<>(products);
     }
 

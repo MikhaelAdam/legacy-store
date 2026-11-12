@@ -1,7 +1,7 @@
 package com.binus.legacystore.managers;
 
-import com.binus.legacystore.Customer;
-import com.binus.legacystore.Order;
+import com.binus.legacystore.entities.Customer;
+import com.binus.legacystore.entities.Order;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,7 +32,7 @@ public class CustomerManager {
         }
         return null;
     }
-    public List<Customer> getAllCustomers() {
+    public ArrayList<Customer> getAllCustomers() {
         return new ArrayList<>(customers);
     }
     public double getCustomerTotalSpent(int customerId) {

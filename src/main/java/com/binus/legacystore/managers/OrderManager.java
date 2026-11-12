@@ -1,6 +1,10 @@
 package com.binus.legacystore.managers;
 
 import com.binus.legacystore.*;
+import com.binus.legacystore.entities.Customer;
+import com.binus.legacystore.entities.Order;
+import com.binus.legacystore.entities.OrderItem;
+import com.binus.legacystore.entities.Product;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -97,7 +101,7 @@ public class OrderManager {
             logger.log("ERROR: No valid items in order");
             return null;
         }
-
+        // This can be it own class
         double discount = 0;
         if (customer.customerType == 1) {
             discount = 0;
@@ -114,7 +118,7 @@ public class OrderManager {
                 discount = subtotal * 0.12;
             }
         }
-
+        // This can be it own class
         if (couponCode != null && !couponCode.isEmpty()) {
             if (couponCode.equals("DISKON10")) {
                 discount += subtotal * 0.10;
@@ -128,7 +132,7 @@ public class OrderManager {
                 }
             }
         }
-
+        // This can be it own class
         double shipping = 0;
         if (shippingMethod.equals("REGULAR")) {
             shipping = totalWeight * 5000;
@@ -148,7 +152,7 @@ public class OrderManager {
 
         double tax = (subtotal - discount) * 0.11;
         double total = subtotal - discount + shipping + tax;
-
+        // This can be it own class
         boolean paymentSuccess = false;
         if (paymentType.equals("CASH")) {
             paymentSuccess = true;
@@ -255,8 +259,8 @@ public class OrderManager {
         return true;
     }
 
-    public List<Order> getAllOrders() {
-        return orders;
+    public ArrayList<Order> getAllOrders() {
+        return new ArrayList<>(orders);
     }
 
 

@@ -1,5 +1,9 @@
 package com.binus.legacystore;
 
+import com.binus.legacystore.entities.Customer;
+import com.binus.legacystore.entities.Order;
+import com.binus.legacystore.entities.Product;
+
 import java.util.List;
 
 public class ReportGenerator {
