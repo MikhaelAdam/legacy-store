@@ -21,7 +21,7 @@ public class OrderManager {
     private Logger logger = new Logger("[ORDER]");
     private static volatile OrderManager instance;
     private final CustomerManager customerManager = CustomerManager.getInstance();
-    private final ProductManager productManager = ProductManager.getInstance();
+    private final InventoryManager inventory = InventoryManager.getInstance();
 
     public static OrderManager getInstance() {
         OrderManager result = instance;
@@ -66,8 +66,8 @@ public class OrderManager {
             int quantity = entry.getValue();
 
             Product product = null;
-            for (Product p : productManager.getAllProducts()) {
-                if (p.productId == productId) {
+            for (Product p : inventory.getAllProducts()) {
+                if (p.getProductId() == productId) {
                     product = p;
                     break;
                 }
@@ -76,27 +76,27 @@ public class OrderManager {
                 logger.log("Product not found: " + productId);
                 continue;
             }
-            if (!product.isAvailable) {
-                logger.log("Product not available: " + product.name);
+            if (!product.isAvailable()) {
+                logger.log("Product not available: " + product.getName());
                 continue;
             }
-            if (product.stockQuantity < quantity) {
-                logger.log("Insufficient stock for: " + product.name);
+            if (product.getStockQuantity() < quantity) {
+                logger.log("Insufficient stock for: " + product.getName());
                 continue;
             }
 
             OrderItem item = new OrderItem();
             item.productId = productId;
-            item.productName = product.name;
+            item.productName = product.getName();
             item.quantity = quantity;
-            item.unitPrice = product.price;
-            item.subtotal = product.price * quantity;
+            item.unitPrice = product.getPrice();
+            item.subtotal = product.getPrice() * quantity;
             order.items.add(item);
 
             subtotal += item.subtotal;
-            totalWeight += product.weight * quantity;
+            totalWeight += product.getWeight() * quantity;
 
-            product.stockQuantity -= quantity;
+            product.setStockQuantity(product.getStockQuantity() - quantity);
         }
 
         if (order.items.isEmpty()) {
@@ -156,9 +156,9 @@ public class OrderManager {
 
         if (!paymentSuccess) {
             for (OrderItem item : order.items) {
-                for (Product p : productManager.getAllProducts()) {
-                    if (p.productId == item.productId) {
-                        p.stockQuantity += item.quantity;
+                for (Product p : inventory.getAllProducts()) {
+                    if (p.getProductId() == item.productId) {
+                        p.setStockQuantity(p.getStockQuantity() + item.quantity);
                         break;
                     }
                 }
@@ -208,9 +208,9 @@ public class OrderManager {
         }
 
         for (OrderItem item : order.items) {
-            Product p =  productManager.findProduct(item.productId);
+            Product p =  inventory.findById(item.productId);
             if (p != null) {
-                p.stockQuantity += item.quantity;
+                p.setStockQuantity(p.getStockQuantity() + item.quantity);
             }
         }
 

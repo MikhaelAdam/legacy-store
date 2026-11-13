@@ -2,11 +2,14 @@ package com.binus.legacystore;
 
 import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
-import com.binus.legacystore.entities.Product;
 import com.binus.legacystore.factory.customer.CorpoFactory;
 import com.binus.legacystore.factory.customer.MemberFactory;
 import com.binus.legacystore.factory.customer.RegulerFactory;
 import com.binus.legacystore.factory.customer.VIPFactory;
+import com.binus.legacystore.factory.product.BookFactory;
+import com.binus.legacystore.factory.product.ClothingFactory;
+import com.binus.legacystore.factory.product.ElectroFactory;
+import com.binus.legacystore.factory.product.FoodFactory;
 import com.binus.legacystore.managers.StoreManager;
 import com.binus.legacystore.params.CustomerBuilder;
 
@@ -17,7 +20,7 @@ public class Main {
 
     public static void main(String[] args) {
         StoreManager manager = new StoreManager();
-        Customer alice = new MemberFactory().createCustomer(new CustomerBuilder()
+        Customer alice = new MemberFactory().create(new CustomerBuilder()
                 .setName("Alice Wijaya")
                 .setEmail("alice@example.com")
                 .setPhoneNumber("0812-3456-7890")
@@ -28,7 +31,7 @@ public class Main {
         );
         manager.addCustomer(alice);
 
-        Customer bob = new VIPFactory().createCustomer(new CustomerBuilder()
+        Customer bob = new VIPFactory().create(new CustomerBuilder()
                 .setName("Bob Santoso")
                 .setEmail("bob@example.com")
                 .setPhoneNumber("0813-1111-2222")
@@ -39,7 +42,7 @@ public class Main {
         );
         manager.addCustomer(bob);
 
-        Customer reguler = new RegulerFactory().createCustomer(new CustomerBuilder()
+        Customer reguler = new RegulerFactory().create(new CustomerBuilder()
                 .setId(4)
                 .setName("Citra Dewi")
                 .setEmail("citra@example.com")
@@ -51,7 +54,7 @@ public class Main {
         );
         manager.addCustomer(reguler);
 
-        Customer corp = new CorpoFactory().createCustomer(new CustomerBuilder()
+        Customer corp = new CorpoFactory().create(new CustomerBuilder()
                 .setId(3)
                 .setName("PT Maju Jaya")
                 .setEmail("purchasing@majujaya.co.id")
@@ -64,14 +67,20 @@ public class Main {
                 .setContactPerson("Pak Budi")
         );
         manager.addCustomer(corp);
-
-        manager.addProduct(new Product(101, "Laptop Gaming X1", 18500000, 1, 2.5, 10));
-        manager.addProduct(new Product(102, "Wireless Mouse",     350000, 1, 0.2, 50));
-        manager.addProduct(new Product(103, "Mechanical Keyboard", 1200000, 1, 1.1, 20));
-        manager.addProduct(new Product(201, "Clean Code (Book)",  450000, 2, 0.6, 30));
-        manager.addProduct(new Product(202, "Refactoring (Book)", 550000, 2, 0.7, 25));
-        manager.addProduct(new Product(301, "T-Shirt Polos",      150000, 3, 0.3, 100));
-        manager.addProduct(new Product(401, "Kopi Arabika 200g",   95000, 4, 0.2, 80));
+//        manager.addProduct(new Product(101, "Laptop Gaming X1", 18500000, 1, 2.5, 10));
+//        manager.addProduct(new Product(102, "Wireless Mouse",     350000, 1, 0.2, 50));
+//        manager.addProduct(new Product(103, "Mechanical Keyboard", 1200000, 1, 1.1, 20));
+//        manager.addProduct(new Product(201, "Clean Code (Book)",  450000, 2, 0.6, 30));
+//        manager.addProduct(new Product(202, "Refactoring (Book)", 550000, 2, 0.7, 25));
+//        manager.addProduct(new Product(301, "T-Shirt Polos",      150000, 3, 0.3, 100));
+//        manager.addProduct(new Product(401, "Kopi Arabika 200g",   95000, 4, 0.2, 80));
+        manager.addProduct(new ElectroFactory().create("Laptop Gaming X1", 18500000, 2.5, 10));
+        manager.addProduct(new ElectroFactory().create("Wireless Mouse",350000,  0.2, 50));
+        manager.addProduct(new ElectroFactory().create("Mechanical Keyboard", 1200000, 1.1, 20));
+        manager.addProduct(new BookFactory().create("Clean Code (Book)",  450000, 0.6, 30));
+        manager.addProduct(new BookFactory().create("Refactoring (Book)", 550000, 0.7, 25));
+        manager.addProduct(new ClothingFactory().create("T-Shirt Polos",150000, 0.3, 100));
+        manager.addProduct(new FoodFactory().create("Kopi Arabika 200g",95000, 0.2, 80));
 
         Map<Integer, Integer> aliceCart = new HashMap<>();
         aliceCart.put(101, 1);

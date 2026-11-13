@@ -29,8 +29,8 @@ public class ShippingCalculator {
         double totalWeight = 0;
         for (OrderItem item : order.items) {
             for (Product p : productCatalog) {
-                if (p.productId == item.productId) {
-                    totalWeight += p.weight * item.quantity;
+                if (p.getProductId() == item.productId) {
+                    totalWeight += p.getWeight() * item.quantity;
                     break;
                 }
             }

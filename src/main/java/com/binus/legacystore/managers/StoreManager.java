@@ -10,7 +10,7 @@ import java.util.Map;
 public class StoreManager {
     public final CustomerManager customerManager = CustomerManager.getInstance();
     public final OrderManager orderManager = OrderManager.getInstance();
-    public final ProductManager productManager = ProductManager.getInstance();
+    public final InventoryManager productManager = InventoryManager.getInstance();
 
     public void addCustomer(Customer customer) {
         customerManager.addCustomer(customer);

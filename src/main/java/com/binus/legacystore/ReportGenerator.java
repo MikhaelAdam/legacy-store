@@ -114,9 +114,9 @@ public class ReportGenerator {
         double totalInventoryValue = 0;
 
         for (Product p : products) {
-            if (p.stockQuantity == 0) outOfStockCount++;
-            else if (p.stockQuantity < 10) lowStockCount++;
-            totalInventoryValue += p.price * p.stockQuantity;
+            if (p.getStockQuantity() == 0) outOfStockCount++;
+            else if (p.getStockQuantity() < 10) lowStockCount++;
+            totalInventoryValue += p.getPrice() * p.getStockQuantity();
         }
 
         sb.append("Total Products: ").append(totalProducts).append("\n");
@@ -127,10 +127,10 @@ public class ReportGenerator {
         sb.append("Product List:\n");
         sb.append("----------------------------------------------------\n");
         for (Product p : products) {
-            sb.append(p.productId).append(" - ").append(p.name);
+            sb.append(p.getProductId()).append(" - ").append(p.getName());
             sb.append(" (").append(p.getCategoryLabel()).append(")");
-            sb.append(" - Stock: ").append(p.stockQuantity);
-            sb.append(" - Price: Rp ").append(p.price);
+            sb.append(" - Stock: ").append(p.getStockQuantity());
+            sb.append(" - Price: Rp ").append(p.getPrice());
             sb.append("\n");
         }
         sb.append("====================================================\n");

@@ -11,7 +11,7 @@ class CustomerManagerTest {
     private final CustomerManager manager = CustomerManager.getInstance();
     @Test
     void addCustomer() {
-        Customer alice = new MemberFactory().createCustomer(new CustomerBuilder()
+        Customer alice = new MemberFactory().create(new CustomerBuilder()
                 .setName("Alice Wijaya")
                 .setEmail("alice@example.com")
                 .setPhoneNumber("0812-3456-7890")

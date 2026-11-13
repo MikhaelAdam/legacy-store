@@ -6,10 +6,6 @@ import com.binus.legacystore.entities.customers.VIPCustomer;
 
 public class DiscountCalculator {
 
-    public double calculateCustomerDiscount(Customer customer, double subtotal) {
-        return customer.getDiscount(subtotal);
-    }
-
     public double calculateCouponDiscount(String couponCode, double subtotal, Customer customer) {
         if (couponCode == null || couponCode.isEmpty()) return 0;
 
@@ -40,7 +36,7 @@ public class DiscountCalculator {
     }
 
     public double calculateTotalDiscount(Customer customer, double subtotal, String couponCode) {
-        return calculateCustomerDiscount(customer, subtotal)
+        return customer.getDiscount(subtotal)
              + calculateCouponDiscount(couponCode, subtotal, customer);
     }
 
