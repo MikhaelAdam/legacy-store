@@ -3,6 +3,9 @@ package com.binus.legacystore;
 import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
 import com.binus.legacystore.entities.OrderItem;
+import com.binus.legacystore.entities.customers.CorporateCustomer;
+import com.binus.legacystore.entities.customers.MemberCustomer;
+import com.binus.legacystore.entities.customers.VIPCustomer;
 
 public class Invoice {
 
@@ -33,7 +36,17 @@ public class Invoice {
         sb.append("  ").append(customer.getCountry()).append("\n");
         sb.append("----------------------------------------------------\n");
 
-        customer.getPrint(sb);
+        if (customer instanceof VIPCustomer) {
+            sb.append(">>> VIP CUSTOMER <<<\n");
+        } else if (customer instanceof MemberCustomer) {
+            sb.append(">>> MEMBER <<<\n");
+        } else if (customer instanceof CorporateCustomer) {
+            sb.append(">>> CORPORATE CUSTOMER <<<\n");
+            String taxID = ((CorporateCustomer) customer).getTaxId();
+            if (taxID != null) {
+                sb.append("Tax ID: ").append(taxID).append("\n");
+            }
+        }
 
         sb.append("\n");
         sb.append(String.format("%-30s %5s %12s %12s\n", "Item", "Qty", "Unit Price", "Subtotal"));

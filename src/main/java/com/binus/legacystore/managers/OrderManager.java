@@ -104,22 +104,7 @@ public class OrderManager {
             return null;
         }
         // This can be it own class
-        double discount = 0;
-        if (customer.customerType == 1) {
-            discount = 0;
-        } else if (customer.customerType == 2) {
-            discount = subtotal * 0.05;
-        } else if (customer.customerType == 3) {
-            discount = subtotal * 0.10;
-            if (subtotal > 1000000) {
-                discount = subtotal * 0.15;
-            }
-        } else if (customer.customerType == 4) {
-            discount = subtotal * 0.08;
-            if (subtotal > 5000000) {
-                discount = subtotal * 0.12;
-            }
-        }
+        double discount = customer.getDiscount(subtotal);
         // This can be it own class
         if (couponCode != null && !couponCode.isEmpty()) {
             if (couponCode.equals("DISKON10")) {
@@ -195,7 +180,7 @@ public class OrderManager {
         order.giftMessage = giftMessage;
 
         customer.setTotalSpent(customer.getTotalSpent() + total);
-        customer.getOrderHistory().add(order.orderId);
+        customer.addHistory(order.orderId);
 
         orders.add(order);
 

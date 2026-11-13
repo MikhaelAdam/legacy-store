@@ -3,19 +3,20 @@ package com.binus.legacystore.entities;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class Customer {
+public class Customer {
 
     private int id;
     private String name;
     private String email;
     private String phoneNumber;
 
-    private String customerType;
-
     private String street;
+
     private String city;
     private String postalCode;
     private String country;
+
+//    public int customerType;
 
     private double totalSpent;
     private int yearJoined;
@@ -23,10 +24,17 @@ public abstract class Customer {
 
     private String notes;
     private String referralSource;
+//
+    private String taxId;
+    private String contactPerson;
 
-    private final List<Integer> orderHistory = new ArrayList<>();
+    private List<Integer> orderHistory = new ArrayList<>();
 
     public Customer() {
+    }
+
+    public double getDiscount(double subtotal) {
+        return 0;
     }
 
     public Customer(int id, String name, String email) {
@@ -37,18 +45,8 @@ public abstract class Customer {
         this.setYearJoined(2024);
     }
 
-    abstract public String getCustomerType();
-
-    abstract public double getDiscount(double subtotal);
-
-    abstract public void getPrint(StringBuilder sb);
-
-    protected String getTaxId() {
-        return "";
-    }
-
-    protected String getContactPerson() {
-        return "";
+    public String getLabel() {
+        return "UNKNOWN";
     }
 
     public int getId() {
@@ -155,11 +153,15 @@ public abstract class Customer {
         this.referralSource = referralSource;
     }
 
-    public void addHistory(Integer id) {
-        orderHistory.add(id);
-    }
-
-    public ArrayList<Integer> getHistory() {
+    public ArrayList<Integer> getOrderHistory() {
         return new ArrayList<>(orderHistory);
     }
+
+    public void addHistory(Integer h) {
+        orderHistory.add(h);
+    }
+    public void removeHistory(Integer h){
+        orderHistory.remove(h);
+    }
+
 }

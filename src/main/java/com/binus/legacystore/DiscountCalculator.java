@@ -1,27 +1,13 @@
 package com.binus.legacystore;
 
 import com.binus.legacystore.entities.Customer;
+import com.binus.legacystore.entities.customers.CorporateCustomer;
+import com.binus.legacystore.entities.customers.VIPCustomer;
 
 public class DiscountCalculator {
 
     public double calculateCustomerDiscount(Customer customer, double subtotal) {
-        double discount = 0;
-        if (customer.customerType == 1) {
-            discount = 0;
-        } else if (customer.customerType == 2) {
-            discount = subtotal * 0.05;
-        } else if (customer.customerType == 3) {
-            discount = subtotal * 0.10;
-            if (subtotal > 1000000) {
-                discount = subtotal * 0.15;
-            }
-        } else if (customer.customerType == 4) {
-            discount = subtotal * 0.08;
-            if (subtotal > 5000000) {
-                discount = subtotal * 0.12;
-            }
-        }
-        return discount;
+        return customer.getDiscount(subtotal);
     }
 
     public double calculateCouponDiscount(String couponCode, double subtotal, Customer customer) {
@@ -39,12 +25,12 @@ public class DiscountCalculator {
             }
             return 0;
         } else if (couponCode.equals("VIPONLY")) {
-            if (customer.customerType == 3) {
+            if (customer instanceof VIPCustomer) {
                 return subtotal * 0.25;
             }
             return 0;
         } else if (couponCode.equals("CORPORATE5")) {
-            if (customer.customerType == 4) {
+            if (customer instanceof CorporateCustomer) {
                 return subtotal * 0.05;
             }
             return 0;

@@ -3,6 +3,8 @@ package com.binus.legacystore;
 import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
 import com.binus.legacystore.entities.OrderItem;
+import com.binus.legacystore.entities.customers.MemberCustomer;
+import com.binus.legacystore.entities.customers.VIPCustomer;
 
 public class EmailService {
 
@@ -27,9 +29,9 @@ public class EmailService {
         body.append("Thank you for your order!\n\n");
         body.append("Order #: ").append(order.orderId).append("\n");
         body.append("Date: ").append(order.orderDate).append("\n");
-        if (customer.customerType == 3) {
+        if (customer instanceof VIPCustomer) {
             body.append("VIP Customer - Thank you for your loyalty!\n");
-        } else if (customer.customerType == 2) {
+        } else if (customer instanceof MemberCustomer) {
             body.append("Member Customer - Enjoy your 5% discount!\n");
         }
         body.append("\nItems:\n");

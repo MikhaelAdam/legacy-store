@@ -3,6 +3,10 @@ package com.binus.legacystore;
 import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
 import com.binus.legacystore.entities.Product;
+import com.binus.legacystore.entities.customers.CorporateCustomer;
+import com.binus.legacystore.entities.customers.MemberCustomer;
+import com.binus.legacystore.entities.customers.RegulerCustomer;
+import com.binus.legacystore.entities.customers.VIPCustomer;
 
 import java.util.List;
 
@@ -72,10 +76,10 @@ public class ReportGenerator {
 
         for (Customer c : customers) {
             if (c.isActive()) activeCustomers++;
-            if (c.customerType == 1) regularCount++;
-            else if (c.customerType == 2) memberCount++;
-            else if (c.customerType == 3) vipCount++;
-            else if (c.customerType == 4) corporateCount++;
+            if (c instanceof RegulerCustomer) regularCount++;
+            else if (c instanceof MemberCustomer) memberCount++;
+            else if (c instanceof VIPCustomer) vipCount++;
+            else if (c instanceof CorporateCustomer) corporateCount++;
         }
 
         sb.append("Total Customers: ").append(totalCustomers).append("\n");
@@ -89,7 +93,7 @@ public class ReportGenerator {
         sb.append("----------------------------------------------------\n");
         for (Customer c : customers) {
             sb.append(c.getId()).append(" - ").append(c.getName());
-            sb.append(" (").append(c.getCustomerTypeLabel()).append(")");
+            sb.append(" (").append(c.getLabel()).append(")");
             sb.append(" - Spent: Rp ").append(c.getTotalSpent());
             sb.append("\n");
         }

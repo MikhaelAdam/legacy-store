@@ -3,6 +3,7 @@ package com.binus.legacystore.managers;
 import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
 import com.binus.legacystore.entities.Product;
+import com.binus.legacystore.factory.CustomerFactory;
 
 import java.util.ArrayList;
 import java.util.Map;

@@ -36,5 +36,7 @@ public class CustomerManager {
     public ArrayList<Customer> getAllCustomers() {
         return new ArrayList<>(customers);
     }
-
+    public int getNext(){
+        return nextCustomerID++;
+    }
 }

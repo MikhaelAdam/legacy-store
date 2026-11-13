@@ -4,7 +4,7 @@ import com.binus.legacystore.entities.Product;
 
 import java.util.List;
 
-// Still need to find out class purpose
+// For managing products, should be merged with ProductManager as a singleton
 public class InventoryManager {
 
     private List<Product> products;
@@ -19,7 +19,9 @@ public class InventoryManager {
         }
         return null;
     }
-
+    public void addProduct(Product p) {
+        products.add(p);
+    }
     public boolean isInStock(int productId, int quantity) {
         Product p = findById(productId);
         return p != null && p.stockQuantity >= quantity;
