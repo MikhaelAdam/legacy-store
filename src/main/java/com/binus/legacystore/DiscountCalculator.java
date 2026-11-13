@@ -13,6 +13,7 @@ public class DiscountCalculator {
     public double calculateCouponDiscount(String couponCode, double subtotal, Customer customer) {
         if (couponCode == null || couponCode.isEmpty()) return 0;
 
+        //Coupons can be its own class
         if (couponCode.equals("DISKON10")) {
             return subtotal * 0.10;
         } else if (couponCode.equals("DISKON20")) {

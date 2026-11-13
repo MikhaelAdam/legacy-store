@@ -3,10 +3,12 @@ package com.binus.legacystore.managers;
 import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
 import com.binus.legacystore.entities.Product;
-import com.binus.legacystore.factory.CustomerFactory;
+import com.binus.legacystore.factory.customer.CorpoFactory;
+import com.binus.legacystore.factory.customer.MemberFactory;
+import com.binus.legacystore.factory.customer.RegulerFactory;
+import com.binus.legacystore.factory.customer.VIPFactory;
 import com.binus.legacystore.params.CustomerBuilder;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
@@ -18,11 +20,10 @@ class OrderManagerTest {
     private static final OrderManager manager = OrderManager.getInstance();
     private static final ProductManager productManager = ProductManager.getInstance();
     private static final CustomerManager customerManager = CustomerManager.getInstance();
-    private static final CustomerFactory customerFactory = new CustomerFactory();
 
     @BeforeAll
     static void setup(){
-        Customer alice = customerFactory.createMember(new CustomerBuilder()
+        Customer alice = new MemberFactory().createCustomer(new CustomerBuilder()
                 .setName("Alice Wijaya")
                 .setEmail("alice@example.com")
                 .setPhoneNumber("0812-3456-7890")
@@ -33,7 +34,7 @@ class OrderManagerTest {
         );
         customerManager.addCustomer(alice);
 
-        Customer bob = customerFactory.createVIP(new CustomerBuilder()
+        Customer bob = new VIPFactory().createCustomer(new CustomerBuilder()
                 .setName("Bob Santoso")
                 .setEmail("bob@example.com")
                 .setPhoneNumber("0813-1111-2222")
@@ -44,7 +45,7 @@ class OrderManagerTest {
         );
         customerManager.addCustomer(bob);
 
-        Customer reguler = customerFactory.createReguler(new CustomerBuilder()
+        Customer reguler = new RegulerFactory().createCustomer(new CustomerBuilder()
                 .setId(4)
                 .setName("Citra Dewi")
                 .setEmail("citra@example.com")
@@ -56,7 +57,7 @@ class OrderManagerTest {
         );
         customerManager.addCustomer(reguler);
 
-        Customer corp = customerFactory.createCorporate(new CustomerBuilder()
+        Customer corp = new CorpoFactory().createCustomer(new CustomerBuilder()
                 .setId(3)
                 .setName("PT Maju Jaya")
                 .setEmail("purchasing@majujaya.co.id")
