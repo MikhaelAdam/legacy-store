@@ -1,5 +1,6 @@
-package com.binus.legacystore.entities;
+package com.binus.legacystore.params;
 
+import com.binus.legacystore.entities.*;
 import com.binus.legacystore.entities.shipping.NormalShipping;
 import com.binus.legacystore.managers.CustomerManager;
 import com.binus.legacystore.managers.InventoryManager;
@@ -33,6 +34,10 @@ public class CartBuilder {
 
     public CartBuilder addItem(int productId, Integer total) {
         items.put(inventoryManager.findById(productId), total);
+        return this;
+    }
+    public CartBuilder addItem(String name, Integer total) {
+        items.put(inventoryManager.findByName(name), total);
         return this;
     }
 

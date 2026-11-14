@@ -11,8 +11,8 @@ public class CustomerBuilder {
     private String country;
     private String notes;
     private String referralSource;
-    private String taxId;
-    private String contactPerson;
+    private String taxId = "";
+    private String contactPerson= "";
 
     public CustomerBuilder setId(int id) {
         this.id = id;
@@ -60,6 +60,12 @@ public class CustomerBuilder {
 
     public CustomerBuilder setReferralSource(String referralSource) {
         this.referralSource = referralSource;
+        return this;
+    }
+
+    public CustomerBuilder setCorpInfo(String taxId, String contactPerson){
+        this.taxId = taxId;
+        this.contactPerson = contactPerson;
         return this;
     }
 

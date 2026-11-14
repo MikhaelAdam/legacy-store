@@ -17,6 +17,7 @@ import com.binus.legacystore.factory.product.BookFactory;
 import com.binus.legacystore.factory.product.ClothingFactory;
 import com.binus.legacystore.factory.product.ElectroFactory;
 import com.binus.legacystore.factory.product.FoodFactory;
+import com.binus.legacystore.params.CartBuilder;
 import com.binus.legacystore.params.CustomerBuilder;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -73,8 +74,7 @@ class OrderManagerTest {
                 .setCity("Jakarta")
                 .setPostalCode("12950")
                 .setCountry("Indonesia")
-                .setTaxId("01.234.567.8-901.000")
-                .setContactPerson("Pak Budi")
+                .setCorpInfo("01.234.567.8-901.000", "Pak Budi")
         );
         customerManager.addCustomer(corp);
 

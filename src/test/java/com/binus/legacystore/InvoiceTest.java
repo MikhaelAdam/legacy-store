@@ -8,5 +8,6 @@ class InvoiceTest {
 
     @Test
     void generateInvoice() {
+
     }
 }

@@ -20,6 +20,9 @@ public class CorpoFactory implements ICFactory {
                 builder.getEmail()
         );
         CustomerHelper.setupEssential(builder, customer);
+        if (builder.getTaxId().isBlank() || builder.getContactPerson().isBlank()){
+            return null;
+        }
         customer.setTaxId(builder.getTaxId());
         customer.setContactPerson(builder.getContactPerson());
         return customer;

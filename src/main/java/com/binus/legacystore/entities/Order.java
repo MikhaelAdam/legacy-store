@@ -65,11 +65,11 @@ public class Order {
     }
 
     public List<OrderItem> getItems() {
-        return items;
+        return new ArrayList<>(items);
     }
 
-    public void setItems(List<OrderItem> items) {
-        this.items = items;
+    public void addItem(OrderItem item) {
+        items.add(item);
     }
 
     public double getSubtotal() {

@@ -1,7 +1,7 @@
 package com.binus.legacystore;
 
 import com.binus.legacystore.entities.Cart;
-import com.binus.legacystore.entities.CartBuilder;
+import com.binus.legacystore.params.CartBuilder;
 import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
 import com.binus.legacystore.entities.coupon.Diskon10Coupon;
