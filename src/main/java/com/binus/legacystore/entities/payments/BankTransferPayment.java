@@ -16,4 +16,11 @@ public class BankTransferPayment implements IPayment {
     public String getPayment() {
         return "BANK_TRANSFER";
     }
+
+    @Override
+    public boolean refundPayment(Customer customer, double amount) {
+        logger.log("Refund requested for " + getPayment() + " of Rp " + amount);
+        // TODO: implement actual refund logic
+        return true;
+    }
 }

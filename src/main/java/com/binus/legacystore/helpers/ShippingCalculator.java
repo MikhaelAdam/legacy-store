@@ -2,15 +2,12 @@ package com.binus.legacystore.helpers;
 
 import com.binus.legacystore.entities.*;
 
+import java.util.List;
+
 public class ShippingCalculator {
-
-    public double calculateShipping(Shipping shipping, double totalWeight) {
-        return shipping.weightCost(totalWeight);
-    }
-
-    public double calculateShippingForOrder(Order order, java.util.List<Product> productCatalog) {
+    public double calculateShippingForOrder( Order order, List<Product> productCatalog) {
         double totalWeight = 0;
-        for (OrderItem item : order.items) {
+        for (OrderItem item : order.getItems()) {
             for (Product p : productCatalog) {
                 if (p.getProductId() == item.productId) {
                     totalWeight += p.getWeight() * item.quantity;
@@ -18,29 +15,26 @@ public class ShippingCalculator {
                 }
             }
         }
-        return calculateShipping(order.shippingMethod, totalWeight);
+        return order.getShippingMethod().weightCost(totalWeight);
     }
 
-    public double calculateShippingDetailed(Shipping shipping, double weight,
-                                            String originCity, String destCity,
-                                            String destCountry, boolean expedited,
-                                            boolean insurance, double declaredValue) {
-        double base = calculateShipping(shipping, weight);
+    public double calculateShippingDetailed(Shipping shipping, double weight) {
+        double base = shipping.weightCost(weight);
 
-        if (!"Indonesia".equalsIgnoreCase(destCountry)) {
+        if (!"Indonesia".equalsIgnoreCase(shipping.getDestCountry())) {
             base = base * 3;
         }
 
-        if (originCity != null && originCity.equalsIgnoreCase(destCity)) {
+        if (shipping.getOriginCity() != null && shipping.getOriginCity().equalsIgnoreCase(shipping.getDestCity())) {
             base = base * 0.8;
         }
 
-        if (expedited) {
+        if (shipping.isExpedited()) {
             base = base * 1.5;
         }
 
-        if (insurance) {
-            base = base + (declaredValue * 0.01);
+        if (shipping.isInsurance()) {
+            base = base + (shipping.getDeclaredValue() * 0.01);
         }
 
         return base;

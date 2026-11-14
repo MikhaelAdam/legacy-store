@@ -4,8 +4,6 @@ import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
 import com.binus.legacystore.entities.OrderItem;
 import com.binus.legacystore.entities.customers.CorporateCustomer;
-import com.binus.legacystore.entities.customers.MemberCustomer;
-import com.binus.legacystore.entities.customers.VIPCustomer;
 
 public class Invoice {
 
@@ -22,8 +20,8 @@ public class Invoice {
         sb.append("                   INVOICE                          \n");
         sb.append("====================================================\n");
 
-        sb.append("Invoice #: INV-").append(order.orderId).append("\n");
-        sb.append("Date: ").append(order.orderDate).append("\n");
+        sb.append("Invoice #: INV-").append(order.getOrderId()).append("\n");
+        sb.append("Date: ").append(order.getOrderDate()).append("\n");
         sb.append("\n");
         sb.append("Bill To:\n");
         sb.append("  ").append(customer.getName()).append("\n");
@@ -38,7 +36,7 @@ public class Invoice {
 
         if (customer.getLabel().equalsIgnoreCase("VIP")) {
             sb.append(">>> VIP CUSTOMER <<<\n");
-        } else if (customer.getLabel().equalsIgnoreCase("MEMBER>")) {
+        } else if (customer.getLabel().equalsIgnoreCase("MEMBER")) {
             sb.append(">>> MEMBER <<<\n");
         } else if (customer.getLabel().equalsIgnoreCase("CORPORATE")) {
             sb.append(">>> CORPORATE CUSTOMER <<<\n");
@@ -51,7 +49,7 @@ public class Invoice {
         sb.append("\n");
         sb.append(String.format("%-30s %5s %12s %12s\n", "Item", "Qty", "Unit Price", "Subtotal"));
         sb.append("----------------------------------------------------\n");
-        for (OrderItem item : order.items) {
+        for (OrderItem item : order.getItems()) {
             String name = item.productName;
             if (name.length() > 28) {
                 name = name.substring(0, 28);
@@ -61,23 +59,23 @@ public class Invoice {
         }
         sb.append("----------------------------------------------------\n");
 
-        sb.append(String.format("%-49s %12.2f\n", "Subtotal:", order.subtotal));
-        if (order.discount > 0) {
-            sb.append(String.format("%-49s %12.2f\n", "Discount:", -order.discount));
+        sb.append(String.format("%-49s %12.2f\n", "Subtotal:", order.getSubtotal()));
+        if (order.getDiscount() > 0) {
+            sb.append(String.format("%-49s %12.2f\n", "Discount:", -order.getDiscount()));
         }
-        sb.append(String.format("%-49s %12.2f\n", "Shipping:", order.shipping));
-        sb.append(String.format("%-49s %12.2f\n", "Tax (11%):", order.tax));
+        sb.append(String.format("%-49s %12.2f\n", "Shipping:", order.getShipping()));
+        sb.append(String.format("%-49s %12.2f\n", "Tax (11%):", order.getTax()));
         sb.append("====================================================\n");
-        sb.append(String.format("%-49s %12.2f\n", "TOTAL (IDR):", order.total));
+        sb.append(String.format("%-49s %12.2f\n", "TOTAL (IDR):", order.getTotal()));
         sb.append("====================================================\n");
 
-        sb.append("Payment Method: ").append(order.paymentType).append("\n");
-        sb.append("Shipping Method: ").append(order.shippingMethod).append("\n");
-        sb.append("Status: ").append(order.status).append("\n");
+        sb.append("Payment Method: ").append(order.getPaymentType()).append("\n");
+        sb.append("Shipping Method: ").append(order.getShippingMethod()).append("\n");
+        sb.append("Status: ").append(order.getStatus()).append("\n");
 
-        if (order.isGift) {
+        if (order.isGift()) {
             sb.append("\n*** GIFT ORDER ***\n");
-            sb.append("Gift Message: ").append(order.giftMessage).append("\n");
+            sb.append("Gift Message: ").append(order.getGiftMessage()).append("\n");
         }
 
         sb.append("\n");
@@ -96,18 +94,18 @@ public class Invoice {
         sb.append("====================================================\n");
         sb.append("                  RECEIPT                          \n");
         sb.append("====================================================\n");
-        sb.append("Receipt #: RCP-").append(order.orderId).append("\n");
-        sb.append("Date: ").append(order.orderDate).append("\n");
+        sb.append("Receipt #: RCP-").append(order.getOrderId()).append("\n");
+        sb.append("Date: ").append(order.getOrderDate()).append("\n");
         sb.append("Customer: ").append(customer.getName()).append("\n");
         sb.append("----------------------------------------------------\n");
-        for (OrderItem item : order.items) {
+        for (OrderItem item : order.getItems()) {
             sb.append(item.productName)
               .append(" x").append(item.quantity)
               .append(" = Rp ").append(item.subtotal).append("\n");
         }
         sb.append("----------------------------------------------------\n");
-        sb.append("TOTAL: Rp ").append(order.total).append("\n");
-        sb.append("Payment: ").append(order.paymentType).append("\n");
+        sb.append("TOTAL: Rp ").append(order.getTotal()).append("\n");
+        sb.append("Payment: ").append(order.getPaymentType()).append("\n");
         sb.append("====================================================\n");
         sb.append("Thank you!\n");
         return sb.toString();

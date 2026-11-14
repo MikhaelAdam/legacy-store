@@ -1,8 +1,6 @@
 package com.binus.legacystore.managers;
 
-import com.binus.legacystore.entities.Customer;
-import com.binus.legacystore.entities.Order;
-import com.binus.legacystore.entities.Product;
+import com.binus.legacystore.entities.*;
 
 import java.util.ArrayList;
 import java.util.Map;
@@ -20,8 +18,8 @@ public class StoreManager {
         productManager.addProduct(product);
     }
 
-    public Order createOrder(int customerId, Map<Integer, Integer> productQuantities, String paymentType, String shippingMethod, String couponCode, boolean isGift, String giftMessage) {
-        return orderManager.createOrder(customerId, productQuantities, paymentType, shippingMethod, couponCode, isGift, giftMessage);
+    public Order createOrder(Cart cart) {
+        return orderManager.createOrder(cart);
     }
 
     public boolean shipOrder(int orderId, String trackingNumber) {

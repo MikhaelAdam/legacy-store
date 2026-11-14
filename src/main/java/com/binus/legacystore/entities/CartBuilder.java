@@ -1,5 +1,6 @@
 package com.binus.legacystore.entities;
 
+import com.binus.legacystore.entities.shipping.NormalShipping;
 import com.binus.legacystore.managers.CustomerManager;
 import com.binus.legacystore.managers.InventoryManager;
 
@@ -7,11 +8,11 @@ import java.util.HashMap;
 
 public class CartBuilder {
     private Customer customer;
-    private HashMap<Product, Integer> items;
+    private HashMap<Product, Integer> items = new HashMap<>();
     private ICoupon coupon;
-    private IShipping shipping;
+    private Shipping shipping = new NormalShipping();
     private IPayment payment;
-    private String giftMessage;
+    private String giftMessage = "";
     private final CustomerManager customerManager = CustomerManager.getInstance();
     private final InventoryManager inventoryManager = InventoryManager.getInstance();
 
@@ -50,7 +51,7 @@ public class CartBuilder {
         return this;
     }
 
-    public CartBuilder setShipping(IShipping shipping) {
+    public CartBuilder setShipping(Shipping shipping) {
         this.shipping = shipping;
         return this;
     }

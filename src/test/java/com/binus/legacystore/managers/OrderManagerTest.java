@@ -1,8 +1,14 @@
 package com.binus.legacystore.managers;
 
-import com.binus.legacystore.entities.Customer;
-import com.binus.legacystore.entities.Order;
-import com.binus.legacystore.entities.Product;
+import com.binus.legacystore.entities.*;
+import com.binus.legacystore.entities.coupon.Diskon10Coupon;
+import com.binus.legacystore.entities.payments.BankTransferPayment;
+import com.binus.legacystore.entities.payments.CashPayment;
+import com.binus.legacystore.entities.payments.CreditCardPayment;
+import com.binus.legacystore.entities.payments.EWalletPayment;
+import com.binus.legacystore.entities.shipping.OvernightShipping;
+import com.binus.legacystore.entities.shipping.PickupShipping;
+import com.binus.legacystore.entities.shipping.RegularShipping;
 import com.binus.legacystore.factory.customer.CorpoFactory;
 import com.binus.legacystore.factory.customer.MemberFactory;
 import com.binus.legacystore.factory.customer.RegulerFactory;
@@ -14,9 +20,6 @@ import com.binus.legacystore.factory.product.FoodFactory;
 import com.binus.legacystore.params.CustomerBuilder;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-
-import java.util.HashMap;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -83,43 +86,65 @@ class OrderManagerTest {
         inventoryManager.addProduct(new ClothingFactory().create("T-Shirt Polos",150000, 0.3, 100));
         inventoryManager.addProduct(new FoodFactory().create("Kopi Arabika 200g",95000, 0.2, 80));
 
-        Map<Integer, Integer> aliceCart = new HashMap<>();
-        aliceCart.put(101, 1);
-        aliceCart.put(102, 2);
-        Order aliceOrder = manager.createOrder(
-                1, aliceCart, "CREDIT_CARD", "REGULAR", null, false, null);
+        Cart aliceCart = new CartBuilder()
+                .setCustomer(1)
+                .addItem(101, 1)
+                .addItem(102, 2)
+                .setPayment(new CreditCardPayment())
+                .setShipping(new RegularShipping())
+                .createCart();
+        Order aliceOrder = manager.createOrder(aliceCart);
 
-        Map<Integer, Integer> citraCart = new HashMap<>();
-        citraCart.put(301, 1);
-        citraCart.put(401, 2);
-        Order citraOrder = manager.createOrder(
-                4, citraCart, "CASH", "PICKUP", null, true, "Happy birthday!");
-        System.out.println(citraOrder.orderId);
+        Cart bobCart = new CartBuilder()
+                .setCustomer(2)
+                .addItem(103, 2)
+                .addItem(201, 1)
+                .setPayment(new EWalletPayment())
+                .setShipping(new OvernightShipping())
+                .setCoupon(new Diskon10Coupon())
+                .createCart();
+        Order bobOrder = manager.createOrder(bobCart);
 
-        Map<Integer, Integer> bobCart = new HashMap<>();
-        bobCart.put(103, 2);
-        bobCart.put(201, 1);
-        Order bobOrder = manager.createOrder(
-                2, bobCart, "E_WALLET", "EXPRESS", "DISKON10", false, null);
+        Cart corpCart = new CartBuilder()
+                .setCustomer(3)
+                .addItem(201, 10)
+                .addItem(202, 10)
+                .setPayment(new BankTransferPayment())
+                .setShipping(new OvernightShipping())
+                .createCart();
+        Order corpOrder = manager.createOrder(corpCart);
+
+        Cart citraCart = new CartBuilder()
+                .setCustomer(4)
+                .addItem(301, 1)
+                .addItem(401, 2)
+                .setPayment(new CashPayment())
+                .setShipping(new PickupShipping())
+                .setGiftMessage("Happy birthday!")
+                .createCart();
+        Order citraOrder = manager.createOrder(citraCart);
     }
 
     @Test
     void createOrder() {
         Order o = manager.findOrder(1001);
-        assertEquals(1, o.customerId);
+        Order citra = manager.findOrder(1004);
+        assertEquals(1, o.getCustomerId());
+        assertFalse(o.isGift());
+        assertTrue(citra.isGift());
     }
 
     @Test
     void cancelOrder() {
         Order citraOrder = manager.findOrder(1002);
         assertNotNull(citraOrder);
-        assertTrue(manager.cancelOrder(citraOrder.orderId));
+        assertTrue(manager.cancelOrder(citraOrder.getOrderId()));
     }
 
     @Test
     void shipOrder() {
         Order bobOrder = manager.findOrder(1003);
         assertNotNull(bobOrder);
-        assertTrue(manager.shipOrder(bobOrder.orderId, "JNE12345678"));
+        assertTrue(manager.shipOrder(bobOrder.getOrderId(), "JNE12345678"));
     }
 }

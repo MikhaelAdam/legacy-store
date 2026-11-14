@@ -16,4 +16,11 @@ public class CashPayment implements IPayment {
     public String getPayment() {
         return "CASH";
     }
+
+    @Override
+    public boolean refundPayment(Customer customer, double amount) {
+        logger.log("Refund requested for " + getPayment() + " of Rp " + amount);
+        // TODO: implement actual refund logic
+        return true;
+    }
 }

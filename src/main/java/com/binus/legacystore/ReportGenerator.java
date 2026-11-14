@@ -3,10 +3,6 @@ package com.binus.legacystore;
 import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
 import com.binus.legacystore.entities.Product;
-import com.binus.legacystore.entities.customers.CorporateCustomer;
-import com.binus.legacystore.entities.customers.MemberCustomer;
-import com.binus.legacystore.entities.customers.RegulerCustomer;
-import com.binus.legacystore.entities.customers.VIPCustomer;
 
 import java.util.List;
 
@@ -26,11 +22,11 @@ public class ReportGenerator {
         int orderCount = 0;
 
         for (Order o : orders) {
-            if (!o.status.equals("CANCELLED")) {
-                totalSales += o.total;
-                totalDiscount += o.discount;
-                totalTax += o.tax;
-                totalShipping += o.shipping;
+            if (!o.getStatus().equals("CANCELLED")) {
+                totalSales += o.getTotal();
+                totalDiscount += o.getDiscount();
+                totalTax += o.getTax();
+                totalShipping += o.getShipping();
                 orderCount++;
             }
         }
@@ -51,9 +47,9 @@ public class ReportGenerator {
         sb.append("Order Details:\n");
         sb.append("----------------------------------------------------\n");
         for (Order o : orders) {
-            sb.append("Order #").append(o.orderId);
-            sb.append(" - ").append(o.status);
-            sb.append(" - Rp ").append(o.total);
+            sb.append("Order #").append(o.getOrderId());
+            sb.append(" - ").append(o.getStatus());
+            sb.append(" - Rp ").append(o.getTotal());
             sb.append("\n");
         }
         sb.append("====================================================\n");

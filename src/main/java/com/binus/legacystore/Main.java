@@ -4,7 +4,14 @@ import com.binus.legacystore.entities.Cart;
 import com.binus.legacystore.entities.CartBuilder;
 import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
+import com.binus.legacystore.entities.coupon.Diskon10Coupon;
+import com.binus.legacystore.entities.payments.BankTransferPayment;
 import com.binus.legacystore.entities.payments.CashPayment;
+import com.binus.legacystore.entities.payments.CreditCardPayment;
+import com.binus.legacystore.entities.payments.EWalletPayment;
+import com.binus.legacystore.entities.shipping.OvernightShipping;
+import com.binus.legacystore.entities.shipping.PickupShipping;
+import com.binus.legacystore.entities.shipping.RegularShipping;
 import com.binus.legacystore.factory.customer.CorpoFactory;
 import com.binus.legacystore.factory.customer.MemberFactory;
 import com.binus.legacystore.factory.customer.RegulerFactory;
@@ -15,9 +22,6 @@ import com.binus.legacystore.factory.product.ElectroFactory;
 import com.binus.legacystore.factory.product.FoodFactory;
 import com.binus.legacystore.managers.StoreManager;
 import com.binus.legacystore.params.CustomerBuilder;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class Main {
 
@@ -78,36 +82,43 @@ public class Main {
         manager.addProduct(new ClothingFactory().create("T-Shirt Polos",150000,0.3, 100));
         manager.addProduct(new FoodFactory().create("Kopi Arabika 200g",95000,0.2, 80));
 
-//        Map<Integer, Integer> aliceCart = new HashMap<>();
-//        aliceCart.put(101, 1);
-//        aliceCart.put(102, 2);
-//        Order aliceOrder = manager.createOrder(
-//            1, aliceCart, "CREDIT_CARD", "REGULAR", null, false, null);
-//
-//        Map<Integer, Integer> bobCart = new HashMap<>();
-//        bobCart.put(103, 2);
-//        bobCart.put(201, 1);
-//        Order bobOrder = manager.createOrder(
-//            2, bobCart, "E_WALLET", "EXPRESS", "DISKON10", false, null);
-//
-//        Map<Integer, Integer> corpCart = new HashMap<>();
-//        corpCart.put(201, 10);
-//        corpCart.put(202, 10);
-//        manager.createOrder(
-//            3, corpCart, "BANK_TRANSFER", "OVERNIGHT", null, false, null);
-//
-//        Map<Integer, Integer> citraCart = new HashMap<>();
-//        citraCart.put(301, 1);
-//        citraCart.put(401, 2);
-//        Order citraOrder = manager.createOrder(
-//            4, citraCart, "CASH", "PICKUP", null, true, "Happy birthday!");
-
         Cart aliceCart = new CartBuilder()
                 .setCustomer(1)
                 .addItem(101, 1)
                 .addItem(102, 2)
-                .setPayment(new CashPayment())
+                .setPayment(new CreditCardPayment())
+                .setShipping(new RegularShipping())
                 .createCart();
+        Order aliceOrder = manager.createOrder(aliceCart);
+
+        Cart bobCart = new CartBuilder()
+                .setCustomer(2)
+                .addItem(103, 2)
+                .addItem(201, 1)
+                .setPayment(new EWalletPayment())
+                .setShipping(new OvernightShipping())
+                .setCoupon(new Diskon10Coupon())
+                .createCart();
+        Order bobOrder = manager.createOrder(bobCart);
+
+        Cart corpCart = new CartBuilder()
+                .setCustomer(3)
+                .addItem(201, 10)
+                .addItem(202, 10)
+                .setPayment(new BankTransferPayment())
+                .setShipping(new OvernightShipping())
+                .createCart();
+        Order corpOrder = manager.createOrder(corpCart);
+
+        Cart citraCart = new CartBuilder()
+                .setCustomer(4)
+                .addItem(301, 1)
+                .addItem(401, 2)
+                .setPayment(new CashPayment())
+                .setShipping(new PickupShipping())
+                .setGiftMessage("Happy birthday!")
+                .createCart();
+        Order citraOrder = manager.createOrder(citraCart);
 
         Invoice invoice = new Invoice();
         if (aliceOrder != null) {
@@ -116,11 +127,11 @@ public class Main {
         }
 
         if (bobOrder != null) {
-            manager.shipOrder(bobOrder.orderId, "JNE12345678");
+            manager.shipOrder(bobOrder.getOrderId(), "JNE12345678");
         }
 
         if (citraOrder != null) {
-            manager.cancelOrder(citraOrder.orderId);
+            manager.cancelOrder(citraOrder.getOrderId());
         }
 
         ReportGenerator rg = new ReportGenerator();

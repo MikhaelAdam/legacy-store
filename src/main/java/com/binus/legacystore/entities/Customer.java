@@ -28,7 +28,7 @@ public class Customer {
     private String taxId;
     private String contactPerson;
 
-    private List<Integer> orderHistory = new ArrayList<>();
+    private final List<Integer> orderHistory = new ArrayList<>();
 
     public Customer() {
     }

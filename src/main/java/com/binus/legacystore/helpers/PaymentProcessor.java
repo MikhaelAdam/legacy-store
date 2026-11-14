@@ -2,27 +2,19 @@ package com.binus.legacystore.helpers;
 
 import com.binus.legacystore.Logger;
 import com.binus.legacystore.entities.Customer;
+import com.binus.legacystore.entities.IPayment;
 
 // For the new features
 public class PaymentProcessor {
 
     private Logger logger = new Logger("[PAY]");
 
-    public boolean processPayment(String paymentType, Customer customer, double amount) {
-        boolean success;
-        if (paymentType.equals("CASH")) {
-            success = processCash(amount);
-        } else if (paymentType.equals("CREDIT_CARD")) {
-            success = processCreditCard(customer, amount);
-        } else if (paymentType.equals("BANK_TRANSFER")) {
-            success = processBankTransfer(customer);
-        } else if (paymentType.equals("E_WALLET")) {
-            success = handleEWallet(amount, customer);
-        } else {
-            logger.log("Unknown payment type: " + paymentType);
-            success = false;
+    public boolean processPayment(IPayment payment, Customer customer, double amount) {
+        if (payment == null){
+            logger.log("No payment type is specified");
+            return false;
         }
-        return success;
+        return payment.processPayment(customer, amount);
     }
 
     public boolean processCash(double amount) {
@@ -53,7 +45,7 @@ public class PaymentProcessor {
         return true;
     }
 
-    public boolean refundPayment(String paymentType, Customer customer, double amount) {
+    public boolean refundPayment(IPayment paymentType, Customer customer, double amount) {
         logger.log("Refund requested for " + paymentType + " of Rp " + amount);
         // TODO: implement actual refund logic
         return true;
