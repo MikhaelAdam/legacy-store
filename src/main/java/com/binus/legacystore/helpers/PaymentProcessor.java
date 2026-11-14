@@ -1,5 +1,6 @@
-package com.binus.legacystore;
+package com.binus.legacystore.helpers;
 
+import com.binus.legacystore.Logger;
 import com.binus.legacystore.entities.Customer;
 
 // For the new features

@@ -36,11 +36,11 @@ public class Invoice {
         sb.append("  ").append(customer.getCountry()).append("\n");
         sb.append("----------------------------------------------------\n");
 
-        if (customer instanceof VIPCustomer) {
+        if (customer.getLabel().equalsIgnoreCase("VIP")) {
             sb.append(">>> VIP CUSTOMER <<<\n");
-        } else if (customer instanceof MemberCustomer) {
+        } else if (customer.getLabel().equalsIgnoreCase("MEMBER>")) {
             sb.append(">>> MEMBER <<<\n");
-        } else if (customer instanceof CorporateCustomer) {
+        } else if (customer.getLabel().equalsIgnoreCase("CORPORATE")) {
             sb.append(">>> CORPORATE CUSTOMER <<<\n");
             String taxID = ((CorporateCustomer) customer).getTaxId();
             if (taxID != null) {

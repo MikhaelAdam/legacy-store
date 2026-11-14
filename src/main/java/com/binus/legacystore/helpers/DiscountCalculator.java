@@ -1,8 +1,6 @@
-package com.binus.legacystore;
+package com.binus.legacystore.helpers;
 
 import com.binus.legacystore.entities.Customer;
-import com.binus.legacystore.entities.customers.CorporateCustomer;
-import com.binus.legacystore.entities.customers.VIPCustomer;
 
 public class DiscountCalculator {
 
@@ -22,12 +20,12 @@ public class DiscountCalculator {
             }
             return 0;
         } else if (couponCode.equals("VIPONLY")) {
-            if (customer instanceof VIPCustomer) {
+            if (customer.getLabel().equalsIgnoreCase("VIP")) {
                 return subtotal * 0.25;
             }
             return 0;
         } else if (couponCode.equals("CORPORATE5")) {
-            if (customer instanceof CorporateCustomer) {
+            if (customer.getName().equalsIgnoreCase("CORPORATE")) {
                 return subtotal * 0.05;
             }
             return 0;

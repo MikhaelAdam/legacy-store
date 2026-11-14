@@ -1,7 +1,10 @@
 package com.binus.legacystore;
 
+import com.binus.legacystore.entities.Cart;
+import com.binus.legacystore.entities.CartBuilder;
 import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
+import com.binus.legacystore.entities.payments.CashPayment;
 import com.binus.legacystore.factory.customer.CorpoFactory;
 import com.binus.legacystore.factory.customer.MemberFactory;
 import com.binus.legacystore.factory.customer.RegulerFactory;
@@ -67,44 +70,44 @@ public class Main {
                 .setContactPerson("Pak Budi")
         );
         manager.addCustomer(corp);
-//        manager.addProduct(new Product(101, "Laptop Gaming X1", 18500000, 1, 2.5, 10));
-//        manager.addProduct(new Product(102, "Wireless Mouse",     350000, 1, 0.2, 50));
-//        manager.addProduct(new Product(103, "Mechanical Keyboard", 1200000, 1, 1.1, 20));
-//        manager.addProduct(new Product(201, "Clean Code (Book)",  450000, 2, 0.6, 30));
-//        manager.addProduct(new Product(202, "Refactoring (Book)", 550000, 2, 0.7, 25));
-//        manager.addProduct(new Product(301, "T-Shirt Polos",      150000, 3, 0.3, 100));
-//        manager.addProduct(new Product(401, "Kopi Arabika 200g",   95000, 4, 0.2, 80));
-        manager.addProduct(new ElectroFactory().create("Laptop Gaming X1", 18500000, 2.5, 10));
-        manager.addProduct(new ElectroFactory().create("Wireless Mouse",350000,  0.2, 50));
-        manager.addProduct(new ElectroFactory().create("Mechanical Keyboard", 1200000, 1.1, 20));
-        manager.addProduct(new BookFactory().create("Clean Code (Book)",  450000, 0.6, 30));
-        manager.addProduct(new BookFactory().create("Refactoring (Book)", 550000, 0.7, 25));
-        manager.addProduct(new ClothingFactory().create("T-Shirt Polos",150000, 0.3, 100));
-        manager.addProduct(new FoodFactory().create("Kopi Arabika 200g",95000, 0.2, 80));
+        manager.addProduct(new ElectroFactory().create("Laptop Gaming X1", 18500000,2.5, 10));
+        manager.addProduct(new ElectroFactory().create("Wireless Mouse",350000,0.2, 50));
+        manager.addProduct(new ElectroFactory().create("Mechanical Keyboard", 1200000,1.1, 20));
+        manager.addProduct(new BookFactory().create("Clean Code (Book)",450000,0.6, 30));
+        manager.addProduct(new BookFactory().create("Refactoring (Book)",550000,0.7, 25));
+        manager.addProduct(new ClothingFactory().create("T-Shirt Polos",150000,0.3, 100));
+        manager.addProduct(new FoodFactory().create("Kopi Arabika 200g",95000,0.2, 80));
 
-        Map<Integer, Integer> aliceCart = new HashMap<>();
-        aliceCart.put(101, 1);
-        aliceCart.put(102, 2);
-        Order aliceOrder = manager.createOrder(
-            1, aliceCart, "CREDIT_CARD", "REGULAR", null, false, null);
+//        Map<Integer, Integer> aliceCart = new HashMap<>();
+//        aliceCart.put(101, 1);
+//        aliceCart.put(102, 2);
+//        Order aliceOrder = manager.createOrder(
+//            1, aliceCart, "CREDIT_CARD", "REGULAR", null, false, null);
+//
+//        Map<Integer, Integer> bobCart = new HashMap<>();
+//        bobCart.put(103, 2);
+//        bobCart.put(201, 1);
+//        Order bobOrder = manager.createOrder(
+//            2, bobCart, "E_WALLET", "EXPRESS", "DISKON10", false, null);
+//
+//        Map<Integer, Integer> corpCart = new HashMap<>();
+//        corpCart.put(201, 10);
+//        corpCart.put(202, 10);
+//        manager.createOrder(
+//            3, corpCart, "BANK_TRANSFER", "OVERNIGHT", null, false, null);
+//
+//        Map<Integer, Integer> citraCart = new HashMap<>();
+//        citraCart.put(301, 1);
+//        citraCart.put(401, 2);
+//        Order citraOrder = manager.createOrder(
+//            4, citraCart, "CASH", "PICKUP", null, true, "Happy birthday!");
 
-        Map<Integer, Integer> bobCart = new HashMap<>();
-        bobCart.put(103, 2);
-        bobCart.put(201, 1);
-        Order bobOrder = manager.createOrder(
-            2, bobCart, "E_WALLET", "EXPRESS", "DISKON10", false, null);
-
-        Map<Integer, Integer> corpCart = new HashMap<>();
-        corpCart.put(201, 10);
-        corpCart.put(202, 10);
-        manager.createOrder(
-            3, corpCart, "BANK_TRANSFER", "OVERNIGHT", null, false, null);
-
-        Map<Integer, Integer> citraCart = new HashMap<>();
-        citraCart.put(301, 1);
-        citraCart.put(401, 2);
-        Order citraOrder = manager.createOrder(
-            4, citraCart, "CASH", "PICKUP", null, true, "Happy birthday!");
+        Cart aliceCart = new CartBuilder()
+                .setCustomer(1)
+                .addItem(101, 1)
+                .addItem(102, 2)
+                .setPayment(new CashPayment())
+                .createCart();
 
         Invoice invoice = new Invoice();
         if (aliceOrder != null) {

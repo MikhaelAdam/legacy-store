@@ -18,8 +18,8 @@ public class Order {
     public double tax;
     public double total;
 
-    public String paymentType;
-    public String shippingMethod;
+    public IPayment paymentType;
+    public Shipping shippingMethod;
     public String status;
 
     public boolean isGift;

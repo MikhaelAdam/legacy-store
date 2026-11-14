@@ -76,10 +76,10 @@ public class ReportGenerator {
 
         for (Customer c : customers) {
             if (c.isActive()) activeCustomers++;
-            if (c instanceof RegulerCustomer) regularCount++;
-            else if (c instanceof MemberCustomer) memberCount++;
-            else if (c instanceof VIPCustomer) vipCount++;
-            else if (c instanceof CorporateCustomer) corporateCount++;
+            if (c.getLabel().equalsIgnoreCase("REGULER") ) regularCount++;
+            else if (c.getLabel().equalsIgnoreCase("MEMBER") ) memberCount++;
+            else if (c.getLabel().equalsIgnoreCase("VIP") ) vipCount++;
+            else if (c.getLabel().equalsIgnoreCase("CORPORATE") ) corporateCount++;
         }
 
         sb.append("Total Customers: ").append(totalCustomers).append("\n");
