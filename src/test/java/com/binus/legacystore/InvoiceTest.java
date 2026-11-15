@@ -10,7 +10,7 @@ import com.binus.legacystore.factory.product.BookFactory;
 import com.binus.legacystore.factory.product.ClothingFactory;
 import com.binus.legacystore.factory.product.ElectroFactory;
 import com.binus.legacystore.factory.product.FoodFactory;
-import com.binus.legacystore.managers.StoreManager;
+import com.binus.legacystore.managers.Store;
 import com.binus.legacystore.params.CartBuilder;
 import com.binus.legacystore.params.CustomerBuilder;
 import com.binus.legacystore.template.print.InvoiceGenerator;
@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class InvoiceTest {
-    private static final StoreManager manager = new StoreManager();
+    private static final Store manager = new Store();
 
     @BeforeAll
     static void setup(){

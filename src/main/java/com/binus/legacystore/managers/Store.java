@@ -3,9 +3,8 @@ package com.binus.legacystore.managers;
 import com.binus.legacystore.entities.*;
 
 import java.util.ArrayList;
-import java.util.Map;
 
-public class StoreManager {
+public class Store {
     public final CustomerManager customerManager = CustomerManager.getInstance();
     public final OrderManager orderManager = OrderManager.getInstance();
     public final InventoryManager productManager = InventoryManager.getInstance();

@@ -20,14 +20,14 @@ import com.binus.legacystore.factory.product.BookFactory;
 import com.binus.legacystore.factory.product.ClothingFactory;
 import com.binus.legacystore.factory.product.ElectroFactory;
 import com.binus.legacystore.factory.product.FoodFactory;
-import com.binus.legacystore.managers.StoreManager;
+import com.binus.legacystore.managers.Store;
 import com.binus.legacystore.params.CustomerBuilder;
 import com.binus.legacystore.template.print.InvoiceGenerator;
 
 public class Main {
 
     public static void main(String[] args) {
-        StoreManager manager = new StoreManager();
+        Store manager = new Store();
         Customer alice = new MemberFactory().create(new CustomerBuilder()
                 .setName("Alice Wijaya")
                 .setEmail("alice@example.com")

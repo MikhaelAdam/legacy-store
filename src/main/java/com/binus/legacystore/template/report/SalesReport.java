@@ -1,15 +1,12 @@
 package com.binus.legacystore.template.report;
 
-import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
-import com.binus.legacystore.managers.StoreManager;
+import com.binus.legacystore.managers.Store;
 import com.binus.legacystore.template.ReportGenerator;
-
-import java.util.List;
 
 public class SalesReport extends ReportGenerator {
     @Override
-    protected String createHeader(StoreManager manager) {
+    protected String createHeader(Store manager) {
         StringBuilder sb = new StringBuilder();
         sb.append("====================================================\n");
         sb.append("              SALES REPORT                          \n");
@@ -48,7 +45,7 @@ public class SalesReport extends ReportGenerator {
     }
 
     @Override
-    protected String createBody(StoreManager manager) {
+    protected String createBody(Store manager) {
         StringBuilder sb = new StringBuilder();
         sb.append("Order Details:\n");
         sb.append("----------------------------------------------------\n");
