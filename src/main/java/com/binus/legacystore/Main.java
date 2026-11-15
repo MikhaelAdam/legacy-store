@@ -22,6 +22,7 @@ import com.binus.legacystore.factory.product.ElectroFactory;
 import com.binus.legacystore.factory.product.FoodFactory;
 import com.binus.legacystore.managers.StoreManager;
 import com.binus.legacystore.params.CustomerBuilder;
+import com.binus.legacystore.template.InvoiceGenerator;
 
 public class Main {
 
@@ -120,10 +121,10 @@ public class Main {
                 .createCart();
         Order citraOrder = manager.createOrder(citraCart);
 
-        Invoice invoice = new Invoice();
+        InvoiceGenerator invoice = new InvoiceGenerator();
         if (aliceOrder != null) {
             System.out.println("\n--- INVOICE FOR ALICE ---");
-            System.out.println(invoice.generateInvoice(aliceOrder, alice));
+            System.out.println(invoice.generate(aliceOrder, alice));
         }
 
         if (bobOrder != null) {

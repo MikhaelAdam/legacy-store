@@ -1,19 +1,12 @@
-package com.binus.legacystore;
+package com.binus.legacystore.template;
 
 import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
 import com.binus.legacystore.entities.OrderItem;
-import com.binus.legacystore.entities.customers.CorporateCustomer;
 
-public class Invoice {
-
-    public String generateInvoice(Order order, Customer customer) {
-
-    return "";
-
-    }
-
-    public String generateReceipt(Order order, Customer customer) {
+public class ReceiptGenerator extends PrintGenerator{
+    @Override
+    protected String createHeader(Order order, Customer customer) {
         StringBuilder sb = new StringBuilder();
         sb.append("====================================================\n");
         sb.append("                LEGACY STORE                       \n");
@@ -26,10 +19,16 @@ public class Invoice {
         sb.append("Date: ").append(order.getOrderDate()).append("\n");
         sb.append("Customer: ").append(customer.getName()).append("\n");
         sb.append("----------------------------------------------------\n");
+        return sb.toString();
+    }
+
+    @Override
+    protected String createBody(Order order, Customer customer) {
+        StringBuilder sb = new StringBuilder();
         for (OrderItem item : order.getItems()) {
             sb.append(item.productName)
-              .append(" x").append(item.quantity)
-              .append(" = Rp ").append(item.subtotal).append("\n");
+                    .append(" x").append(item.quantity)
+                    .append(" = Rp ").append(item.subtotal).append("\n");
         }
         sb.append("----------------------------------------------------\n");
         sb.append("TOTAL: Rp ").append(order.getTotal()).append("\n");
