@@ -11,7 +11,7 @@ public class RegularShipping extends Shipping {
     }
 
     @Override
-    public String getShipping() {
+    public String asString() {
         return "REGULAR";
     }
 }

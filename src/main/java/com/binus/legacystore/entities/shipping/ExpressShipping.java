@@ -12,7 +12,7 @@ public class ExpressShipping extends Shipping {
     }
 
     @Override
-    public String getShipping() {
+    public String asString() {
         return "EXPRESS";
     }
 }

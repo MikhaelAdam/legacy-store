@@ -9,7 +9,7 @@ public class NormalShipping extends Shipping {
     }
 
     @Override
-    protected String getShipping() {
+    public String asString() {
         return "NORMAL";
     }
 }

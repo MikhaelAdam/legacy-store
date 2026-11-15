@@ -130,9 +130,9 @@ class PaymentProcessorTest {
                 .setGiftMessage("Happy birthday!")
                 .createCart();
         Order citraOrder = manager.createOrder(citraCart);
-        assertTrue(processor.processPayment("", aliceCart.getCustomer(), aliceOrder.getTotal()));
-        assertTrue(processor.processPayment("", bobCart.getCustomer(), bobOrder.getTotal()));
-        assertTrue(processor.processPayment("", corpCart.getCustomer(), corpOrder.getTotal()));
-        assertTrue(processor.processPayment("", citraCart.getCustomer(), citraOrder.getTotal()));
+        assertTrue(processor.processPayment(aliceCart.getPayment().asString(), aliceCart.getCustomer(), aliceOrder.getTotal()));
+        assertTrue(processor.processPayment(bobCart.getPayment().asString(), bobCart.getCustomer(), bobOrder.getTotal()));
+        assertTrue(processor.processPayment(corpCart.getPayment().asString(), corpCart.getCustomer(), corpOrder.getTotal()));
+        assertTrue(processor.processPayment(citraCart.getPayment().asString(), citraCart.getCustomer(), citraOrder.getTotal()));
     }
 }

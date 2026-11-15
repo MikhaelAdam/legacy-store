@@ -47,8 +47,8 @@ public class EmailService {
         body.append("Shipping: Rp ").append(order.getShipping()).append("\n");
         body.append("Tax: Rp ").append(order.getTax()).append("\n");
         body.append("TOTAL: Rp ").append(order.getTotal()).append("\n\n");
-        body.append("Payment Method: ").append(order.getPaymentType()).append("\n");
-        body.append("Shipping Method: ").append(order.getShippingMethod()).append("\n");
+        body.append("Payment Method: ").append(order.getPaymentType().asString()).append("\n");
+        body.append("Shipping Method: ").append(order.getShippingMethod().asString()).append("\n");
         body.append("Shipping To:\n");
         body.append("  ").append(customer.getStreet()).append("\n");
         body.append("  ").append(customer.getCity()).append(", ").append(customer.getPostalCode()).append("\n");

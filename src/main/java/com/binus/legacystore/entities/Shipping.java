@@ -17,7 +17,8 @@ public abstract class Shipping {
     }
 
     public abstract double weightCost(double totalWeight);
-    protected abstract String getShipping();
+
+    public abstract String asString();
 
     public boolean isExpedited() {
         return expedited;

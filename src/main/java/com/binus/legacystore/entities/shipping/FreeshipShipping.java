@@ -9,7 +9,7 @@ public class FreeshipShipping extends Shipping {
     }
 
     @Override
-    protected String getShipping() {
+    public String asString() {
         return "FREESHIP";
     }
 }

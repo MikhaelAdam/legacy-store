@@ -11,7 +11,7 @@ public class OvernightShipping extends Shipping {
     }
 
     @Override
-    public String getShipping() {
+    public String asString() {
         return "OVERNIGHT";
     }
 }

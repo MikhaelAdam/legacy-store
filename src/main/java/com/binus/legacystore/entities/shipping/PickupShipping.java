@@ -9,7 +9,7 @@ public class PickupShipping extends Shipping {
     }
 
     @Override
-    public String getShipping() {
+    public String asString() {
         return "PICKUP";
     }
 }

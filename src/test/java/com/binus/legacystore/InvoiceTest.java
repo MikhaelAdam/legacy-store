@@ -54,9 +54,49 @@ class InvoiceTest {
                 .createCart();
         Order aliceOrder = manager.createOrder(aliceCart);
         Invoice invoice = new Invoice();
-        if (aliceOrder != null) {
-            System.out.println("\n--- INVOICE FOR ALICE ---");
-        }
-        assertEquals("", invoice.generateInvoice(aliceOrder, alice));
+        assertNotNull(aliceOrder);
+
+        assertEquals("====================================================\n" +
+                "                LEGACY STORE                       \n" +
+                "         Jl. Kemanggisan Ilir III No. 45            \n" +
+                "              Jakarta Barat 11480                   \n" +
+                "           Phone: (021) 1234-5678                   \n" +
+                "           NPWP: 01.234.567.8-901.000               \n" +
+                "====================================================\n" +
+                "                   INVOICE                          \n" +
+                "====================================================\n" +
+                "Invoice #: INV-1001\n" +
+                "Date: "+ aliceOrder.getOrderDate() +"\n" +
+                "\n" +
+                "Bill To:\n" +
+                "  Alice Wijaya\n" +
+                "  alice@example.com\n" +
+                "  0812-3456-7890\n" +
+                "\n" +
+                "Shipping Address:\n" +
+                "  Jl. Sudirman No. 1\n" +
+                "  Jakarta, 10220\n" +
+                "  Indonesia\n" +
+                "----------------------------------------------------\n" +
+                ">>> MEMBER <<<\n" +
+                "\n" +
+                "Item                             Qty   Unit Price     Subtotal\n" +
+                "----------------------------------------------------\n" +
+                "Wireless Mouse                     2    350000.00    700000.00\n" +
+                "Laptop Gaming X1                   1  18500000.00  18500000.00\n" +
+                "----------------------------------------------------\n" +
+                "Subtotal:                                          19200000.00\n" +
+                "Discount:                                           -960000.00\n" +
+                "Shipping:                                             15000.00\n" +
+                "Tax (11%):                                          2006400.00\n" +
+                "====================================================\n" +
+                "TOTAL (IDR):                                       20261400.00\n" +
+                "====================================================\n" +
+                "Payment Method: CREDIT_CARD\n" +
+                "Shipping Method: REGULAR\n" +
+                "Status: PAID\n" +
+                "\n" +
+                "Thank you for your business!\n" +
+                "====================================================\n", invoice.generateInvoice(aliceOrder, alice));
     }
 }

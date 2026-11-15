@@ -69,8 +69,8 @@ public class Invoice {
         sb.append(String.format("%-49s %12.2f\n", "TOTAL (IDR):", order.getTotal()));
         sb.append("====================================================\n");
 
-        sb.append("Payment Method: ").append(order.getPaymentType()).append("\n");
-        sb.append("Shipping Method: ").append(order.getShippingMethod()).append("\n");
+        sb.append("Payment Method: ").append(order.getPaymentType().asString()).append("\n");
+        sb.append("Shipping Method: ").append(order.getShippingMethod().asString()).append("\n");
         sb.append("Status: ").append(order.getStatus()).append("\n");
 
         if (order.isGift()) {
