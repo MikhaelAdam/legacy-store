@@ -22,7 +22,7 @@ import com.binus.legacystore.factory.product.ElectroFactory;
 import com.binus.legacystore.factory.product.FoodFactory;
 import com.binus.legacystore.managers.StoreManager;
 import com.binus.legacystore.params.CustomerBuilder;
-import com.binus.legacystore.template.InvoiceGenerator;
+import com.binus.legacystore.template.print.InvoiceGenerator;
 
 public class Main {
 
@@ -136,8 +136,8 @@ public class Main {
         }
 
         ReportGenerator rg = new ReportGenerator();
-        System.out.println(rg.generateSalesReport(manager.getOrders(), manager.getCustomers()));
-        System.out.println(rg.generateCustomerReport(manager.getCustomers(), manager.getOrders()));
-        System.out.println(rg.generateInventoryReport(manager.getProducts()));
+        System.out.println(rg.generateSalesReport(manager));
+        System.out.println(rg.generateCustomerReport(manager));
+        System.out.println(rg.generateInventoryReport(manager));
     }
 }

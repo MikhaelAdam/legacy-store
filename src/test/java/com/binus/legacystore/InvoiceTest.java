@@ -13,7 +13,7 @@ import com.binus.legacystore.factory.product.FoodFactory;
 import com.binus.legacystore.managers.StoreManager;
 import com.binus.legacystore.params.CartBuilder;
 import com.binus.legacystore.params.CustomerBuilder;
-import com.binus.legacystore.template.InvoiceGenerator;
+import com.binus.legacystore.template.print.InvoiceGenerator;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 

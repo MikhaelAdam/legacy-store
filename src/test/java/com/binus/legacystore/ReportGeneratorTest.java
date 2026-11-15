@@ -22,7 +22,10 @@ import com.binus.legacystore.factory.product.FoodFactory;
 import com.binus.legacystore.managers.StoreManager;
 import com.binus.legacystore.params.CartBuilder;
 import com.binus.legacystore.params.CustomerBuilder;
-import com.binus.legacystore.template.InvoiceGenerator;
+import com.binus.legacystore.template.print.InvoiceGenerator;
+import com.binus.legacystore.template.report.CustomerReport;
+import com.binus.legacystore.template.report.InventoryReport;
+import com.binus.legacystore.template.report.SalesReport;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -30,7 +33,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ReportGeneratorTest {
     private static StoreManager manager = new StoreManager();
-    private ReportGenerator rg = new ReportGenerator();
     @BeforeAll
     static void setup(){
         Customer alice = new MemberFactory().create(new CustomerBuilder()
@@ -161,7 +163,7 @@ class ReportGeneratorTest {
                "Order #1002 - SHIPPED - Rp 2428625.0\n" +
                "Order #1003 - PAID - Rp 1.0028E7\n" +
                "Order #1004 - CANCELLED - Rp 377400.0\n" +
-               "====================================================\n", rg.generateSalesReport(manager.getOrders(), manager.getCustomers()));
+               "====================================================\n", new SalesReport().generate(manager));
     }
 
     @Test
@@ -184,7 +186,7 @@ class ReportGeneratorTest {
                 "2 - Bob Santoso (VIP) - Spent: Rp 2428625.0\n" +
                 "4 - Citra Dewi (REGULER) - Spent: Rp 0.0\n" +
                 "3 - PT Maju Jaya (CORPORATE) - Spent: Rp 1.0028E7\n" +
-                "====================================================\n", rg.generateCustomerReport(manager.getCustomers(), manager.getOrders()));
+                "====================================================\n", new CustomerReport().generate(manager));
     }
 
     @Test
@@ -208,6 +210,6 @@ class ReportGeneratorTest {
                 "202 - Refactoring (Book) (Books) - Stock: 15 - Price: Rp 550000.0\n" +
                 "301 - T-Shirt Polos (Clothing) - Stock: 100 - Price: Rp 150000.0\n" +
                 "401 - Kopi Arabika 200g (Food) - Stock: 80 - Price: Rp 95000.0\n" +
-                "====================================================\n", rg.generateInventoryReport(manager.getProducts()));
+                "====================================================\n", new InventoryReport().generate(manager));
     }
 }

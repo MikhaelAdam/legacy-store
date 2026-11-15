@@ -1,11 +1,12 @@
-package com.binus.legacystore.template;
+package com.binus.legacystore.template.print;
 
 import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
 import com.binus.legacystore.entities.OrderItem;
 import com.binus.legacystore.entities.customers.CorporateCustomer;
+import com.binus.legacystore.template.PrintGenerator;
 
-public class InvoiceGenerator extends PrintGenerator{
+public class InvoiceGenerator extends PrintGenerator {
 
     @Override
     protected String createHeader(Order order, Customer customer) {
