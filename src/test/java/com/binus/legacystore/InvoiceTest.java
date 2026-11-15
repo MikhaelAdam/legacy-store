@@ -13,6 +13,7 @@ import com.binus.legacystore.factory.product.FoodFactory;
 import com.binus.legacystore.managers.StoreManager;
 import com.binus.legacystore.params.CartBuilder;
 import com.binus.legacystore.params.CustomerBuilder;
+import com.binus.legacystore.template.InvoiceGenerator;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -53,7 +54,7 @@ class InvoiceTest {
                 .setShipping(new RegularShipping())
                 .createCart();
         Order aliceOrder = manager.createOrder(aliceCart);
-        Invoice invoice = new Invoice();
+        InvoiceGenerator invoice = new InvoiceGenerator();
         assertNotNull(aliceOrder);
 
         assertEquals("====================================================\n" +
@@ -97,6 +98,6 @@ class InvoiceTest {
                 "Status: PAID\n" +
                 "\n" +
                 "Thank you for your business!\n" +
-                "====================================================\n", invoice.generateInvoice(aliceOrder, alice));
+                "====================================================\n", invoice.generate(aliceOrder, alice));
     }
 }
