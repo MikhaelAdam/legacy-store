@@ -17,13 +17,13 @@ public class EWalletPayment implements IPayment {
     }
 
     @Override
-    public String getPayment() {
+    public String asString() {
         return "E_WALLET";
     }
 
     @Override
     public boolean refundPayment(Customer customer, double amount) {
-        logger.log("Refund requested for " + getPayment() + " of Rp " + amount);
+        logger.log("Refund requested for " + asString() + " of Rp " + amount);
         // TODO: implement actual refund logic
         return true;
     }

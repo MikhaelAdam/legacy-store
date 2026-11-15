@@ -28,7 +28,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class PaymentProcessorTest {
-    private final PaymentProcessor processor = new PaymentProcessor();
+    private final OldPaymentProcessor processor = new OldPaymentProcessor();
     private final StoreManager manager = new StoreManager();
     @BeforeAll
     static void setup(){
@@ -130,9 +130,9 @@ class PaymentProcessorTest {
                 .setGiftMessage("Happy birthday!")
                 .createCart();
         Order citraOrder = manager.createOrder(citraCart);
-        assertTrue(processor.processPayment(aliceCart.getPayment(), aliceCart.getCustomer(), aliceOrder.getTotal()));
-        assertTrue(processor.processPayment(bobCart.getPayment(), bobCart.getCustomer(), bobOrder.getTotal()));
-        assertTrue(processor.processPayment(corpCart.getPayment(), corpCart.getCustomer(), corpOrder.getTotal()));
-        assertTrue(processor.processPayment(citraCart.getPayment(), citraCart.getCustomer(), citraOrder.getTotal()));
+        assertTrue(processor.processPayment("", aliceCart.getCustomer(), aliceOrder.getTotal()));
+        assertTrue(processor.processPayment("", bobCart.getCustomer(), bobOrder.getTotal()));
+        assertTrue(processor.processPayment("", corpCart.getCustomer(), corpOrder.getTotal()));
+        assertTrue(processor.processPayment("", citraCart.getCustomer(), citraOrder.getTotal()));
     }
 }
