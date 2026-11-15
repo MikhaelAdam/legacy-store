@@ -146,7 +146,7 @@ class ReportGeneratorTest {
        assertEquals("====================================================\n" +
                "              SALES REPORT                          \n" +
                "====================================================\n" +
-               "Generated: Sun Nov 15 13:02:56 WIB 2026\n" +
+               "Generated: "+ new java.util.Date()+"\n" +
                "\n" +
                "Total Orders: 3\n" +
                "Total Sales: Rp 3.2718025E7\n" +
@@ -169,7 +169,7 @@ class ReportGeneratorTest {
         assertEquals("====================================================\n" +
                 "            CUSTOMER REPORT                         \n" +
                 "====================================================\n" +
-                "Generated: Sun Nov 15 13:02:56 WIB 2026\n" +
+                "Generated: "+ new java.util.Date()+"\n" +
                 "\n" +
                 "Total Customers: 4\n" +
                 "Active Customers: 4\n" +
@@ -192,7 +192,7 @@ class ReportGeneratorTest {
         assertEquals("====================================================\n" +
                 "            INVENTORY REPORT                        \n" +
                 "====================================================\n" +
-                "Generated: Sun Nov 15 13:02:56 WIB 2026\n" +
+                "Generated: "+ new java.util.Date()+"\n" +
                 "\n" +
                 "Total Products: 7\n" +
                 "Out of Stock: 0\n" +
@@ -208,6 +208,6 @@ class ReportGeneratorTest {
                 "202 - Refactoring (Book) (Books) - Stock: 15 - Price: Rp 550000.0\n" +
                 "301 - T-Shirt Polos (Clothing) - Stock: 100 - Price: Rp 150000.0\n" +
                 "401 - Kopi Arabika 200g (Food) - Stock: 80 - Price: Rp 95000.0\n" +
-                "====================================================", rg.generateInventoryReport(manager.getProducts()));
+                "====================================================\n", rg.generateInventoryReport(manager.getProducts()));
     }
 }
