@@ -1,4 +1,4 @@
-package com.binus.legacystore;
+package com.binus.legacystore.template;
 
 import com.binus.legacystore.entities.Cart;
 import com.binus.legacystore.entities.Customer;

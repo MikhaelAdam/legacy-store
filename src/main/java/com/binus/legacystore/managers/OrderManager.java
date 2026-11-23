@@ -3,6 +3,7 @@ package com.binus.legacystore.managers;
 import com.binus.legacystore.*;
 import com.binus.legacystore.entities.*;
 import com.binus.legacystore.helpers.PaymentProcessor;
+import com.binus.legacystore.state.impl.PaidStatus;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +37,7 @@ public class OrderManager {
     public Order createOrder(Cart cart) {
         Customer customer = cart.getCustomer();
         if (customer == null) {
-            logger.log("ERROR: Customer not found: " + customer.getId());
+            logger.log("ERROR: Customer not found");
             return null;
         }
         if (!customer.isActive()) {
@@ -169,7 +170,7 @@ public class OrderManager {
         order.setPaymentType(cart.getPayment());
         order.setShippingMethod(cart.getShipping());
         order.setCouponCode(cart.getCoupon());
-        order.setStatus("PAID");
+        order.pay();
         order.setGift(!cart.getGiftMessage().isEmpty());
         order.setGiftMessage(cart.getGiftMessage());
         orders.add(order);
@@ -188,10 +189,10 @@ public class OrderManager {
             logger.log("Order not found: " + orderId);
             return false;
         }
-        if (order.getStatus().equals("SHIPPED") || order.getStatus().equals("DELIVERED")) {
-            logger.log("Cannot cancel order in status: " + order.getStatus());
-            return false;
-        }
+//        if (order.getStatus().equals("SHIPPED") || order.getStatus().equals("DELIVERED")) {
+//            logger.log("Cannot cancel order in status: " + order.getStatus());
+//            return false;
+//        }
 
         for (OrderItem item : order.getItems()) {
             Product p =  inventory.findById(item.productId);
@@ -205,7 +206,7 @@ public class OrderManager {
             c.setTotalSpent(c.getTotalSpent() - order.getTotal());
         }
 
-        order.setStatus("CANCELLED");
+        order.cancel();
         logger.log("Order cancelled: " + orderId);
         return true;
     }
@@ -213,13 +214,12 @@ public class OrderManager {
     public boolean shipOrder(int orderId, String trackingNumber) {
         Order order = findOrder(orderId);
         if (order == null) return false;
-        if (!order.getStatus().equals("PAID")) {
-            logger.log("Order not in PAID status: " + orderId);
-            return false;
-        }
-        order.setStatus("SHIPPED");
+//        if (!order.getStatus().equals("PAID")) {
+//            logger.log("Order not in PAID status: " + orderId);
+//            return false;
+//        }
         order.setTrackingNumber(trackingNumber);
-        order.setShippedDate(new java.util.Date());
+        order.ship();
         Customer c = customerManager.findCustomer(order.getCustomerId());
         if (c != null) {
             emailService.sendShipmentNotification(c, order);
@@ -236,8 +236,9 @@ public class OrderManager {
         if (c == null) return 0;
         double total = 0;
         for (Order o : getAllOrders()) {
-            if (o.getCustomerId() == customerId && !o.getStatus().equals("CANCELLED")) {
-                total += o.getTotal();
+            // add state interface
+            if (o.getCustomerId() == customerId) {
+                total += o.getStatus().total(o);
             }
         }
         return total;

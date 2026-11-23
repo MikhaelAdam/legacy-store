@@ -1,5 +1,8 @@
 package com.binus.legacystore.entities;
 
+import com.binus.legacystore.state.OrderState;
+import com.binus.legacystore.state.impl.PendingStatus;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -20,7 +23,7 @@ public class Order {
 
     private IPayment paymentType;
     private Shipping shippingMethod;
-    private String status;
+    private OrderState status;
 
     private boolean isGift;
     private String giftMessage;
@@ -37,7 +40,7 @@ public class Order {
 
     public Order() {
         this.setOrderDate(new Date());
-        this.setStatus("PENDING");
+        this.setStatus(new PendingStatus());
     }
 
     public int getOrderId() {
@@ -128,11 +131,11 @@ public class Order {
         this.shippingMethod = shippingMethod;
     }
 
-    public String getStatus() {
+    public OrderState getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(OrderState status) {
         this.status = status;
     }
 
@@ -207,4 +210,12 @@ public class Order {
     public void setInternalNotes(String internalNotes) {
         this.internalNotes = internalNotes;
     }
+
+    public void pay(){
+        status.pay(this);
+    }
+
+    public void ship() { status.ship(this);}
+
+    public void cancel() {status.cancel(this);}
 }
