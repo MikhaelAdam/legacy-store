@@ -3,7 +3,6 @@ package com.binus.legacystore.managers;
 import com.binus.legacystore.*;
 import com.binus.legacystore.entities.*;
 import com.binus.legacystore.helpers.PaymentProcessor;
-import com.binus.legacystore.state.impl.PaidStatus;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,8 +14,8 @@ public class OrderManager {
 
     private int nextOrderId = 1001;
 
-    private EmailService emailService = new EmailService();
-    private Logger logger = new Logger("[ORDER]");
+    private final EmailService emailService = new EmailService();
+    private final Logger logger = new Logger("[ORDER]");
     private static volatile OrderManager instance;
     private final CustomerManager customerManager = CustomerManager.getInstance();
     private final InventoryManager inventory = InventoryManager.getInstance();

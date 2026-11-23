@@ -13,7 +13,7 @@ public class Order {
     private int customerId;
     private Date orderDate;
 
-    private List<OrderItem> items = new ArrayList<>();
+    private final List<OrderItem> items = new ArrayList<>();
 
     private double subtotal;
     private double discount;

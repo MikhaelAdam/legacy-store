@@ -29,4 +29,9 @@ public class PaidStatus implements OrderState {
     public double total(Order order) {
         return order.getTotal();
     }
+
+    @Override
+    public void deliver(Order order) {
+        logger.log("Order is not in SHIPPED status " + order.getOrderId());
+    }
 }

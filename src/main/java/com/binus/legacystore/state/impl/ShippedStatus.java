@@ -25,4 +25,10 @@ public class ShippedStatus implements OrderState {
     public double total(Order order) {
         return order.getTotal();
     }
+
+    @Override
+    public void deliver(Order order) {
+        logger.log("Order is being delivered "+ order.getOrderId());
+        order.setStatus(new DeliveredStatus());
+    }
 }

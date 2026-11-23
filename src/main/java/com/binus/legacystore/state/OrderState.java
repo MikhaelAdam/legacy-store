@@ -7,4 +7,5 @@ public interface OrderState {
     void ship(Order order);
     void cancel(Order order);
     double total(Order order);
+    void deliver(Order order);
 }

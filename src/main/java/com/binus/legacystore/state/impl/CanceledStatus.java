@@ -26,4 +26,10 @@ public class CanceledStatus implements OrderState {
     public double total(Order order) {
         return 0;
     }
+
+    @Override
+    public void deliver(Order order) {
+        logger.log("Order is not in SHIPPED status " + order.getOrderId());
+
+    }
 }

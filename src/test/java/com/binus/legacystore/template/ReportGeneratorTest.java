@@ -32,7 +32,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ReportGeneratorTest {
-    private static Store manager = new Store();
+    private static final Store manager = new Store();
     @BeforeAll
     static void setup(){
         Customer alice = new MemberFactory().create(new CustomerBuilder()
