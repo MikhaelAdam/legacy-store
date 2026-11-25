@@ -170,7 +170,6 @@ public class OrderManager {
         order.setShippingMethod(cart.getShipping());
         order.setCouponCode(cart.getCoupon());
         order.pay();
-        order.setGift(!cart.getGiftMessage().isEmpty());
         order.setGiftMessage(cart.getGiftMessage());
         orders.add(order);
     }
@@ -225,6 +224,7 @@ public class OrderManager {
         }
         return true;
     }
+
 
     public ArrayList<Order> getAllOrders() {
         return new ArrayList<>(orders);

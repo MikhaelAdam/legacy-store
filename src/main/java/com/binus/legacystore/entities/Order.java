@@ -25,7 +25,7 @@ public class Order {
     private Shipping shippingMethod;
     private OrderState status;
 
-    private boolean isGift;
+    private boolean isGift = false;
     private String giftMessage;
     private String giftWrapType;
 
@@ -46,7 +46,6 @@ public class Order {
     public int getOrderId() {
         return orderId;
     }
-
     public void setOrderId(int orderId) {
         this.orderId = orderId;
     }
@@ -54,7 +53,6 @@ public class Order {
     public int getCustomerId() {
         return customerId;
     }
-
     public void setCustomerId(int customerId) {
         this.customerId = customerId;
     }
@@ -62,7 +60,6 @@ public class Order {
     public Date getOrderDate() {
         return orderDate;
     }
-
     public void setOrderDate(Date orderDate) {
         this.orderDate = orderDate;
     }
@@ -70,7 +67,6 @@ public class Order {
     public List<OrderItem> getItems() {
         return new ArrayList<>(items);
     }
-
     public void addItem(OrderItem item) {
         items.add(item);
     }
@@ -78,7 +74,6 @@ public class Order {
     public double getSubtotal() {
         return subtotal;
     }
-
     public void setSubtotal(double subtotal) {
         this.subtotal = subtotal;
     }
@@ -86,7 +81,6 @@ public class Order {
     public double getDiscount() {
         return discount;
     }
-
     public void setDiscount(double discount) {
         this.discount = discount;
     }
@@ -94,7 +88,6 @@ public class Order {
     public double getShipping() {
         return shipping;
     }
-
     public void setShipping(double shipping) {
         this.shipping = shipping;
     }
@@ -102,7 +95,6 @@ public class Order {
     public double getTax() {
         return tax;
     }
-
     public void setTax(double tax) {
         this.tax = tax;
     }
@@ -110,7 +102,6 @@ public class Order {
     public double getTotal() {
         return total;
     }
-
     public void setTotal(double total) {
         this.total = total;
     }
@@ -118,7 +109,6 @@ public class Order {
     public IPayment getPaymentType() {
         return paymentType;
     }
-
     public void setPaymentType(IPayment paymentType) {
         this.paymentType = paymentType;
     }
@@ -126,7 +116,6 @@ public class Order {
     public Shipping getShippingMethod() {
         return shippingMethod;
     }
-
     public void setShippingMethod(Shipping shippingMethod) {
         this.shippingMethod = shippingMethod;
     }
@@ -134,7 +123,6 @@ public class Order {
     public OrderState getStatus() {
         return status;
     }
-
     public void setStatus(OrderState status) {
         this.status = status;
     }
@@ -143,22 +131,20 @@ public class Order {
         return isGift;
     }
 
-    public void setGift(boolean gift) {
-        isGift = gift;
-    }
-
     public String getGiftMessage() {
         return giftMessage;
     }
-
     public void setGiftMessage(String giftMessage) {
+        if (giftMessage.isBlank()){
+            this.isGift = false;
+        }
+        this.isGift = true;
         this.giftMessage = giftMessage;
     }
 
     public String getGiftWrapType() {
         return giftWrapType;
     }
-
     public void setGiftWrapType(String giftWrapType) {
         this.giftWrapType = giftWrapType;
     }
@@ -166,7 +152,6 @@ public class Order {
     public String getTrackingNumber() {
         return trackingNumber;
     }
-
     public void setTrackingNumber(String trackingNumber) {
         this.trackingNumber = trackingNumber;
     }
@@ -174,7 +159,6 @@ public class Order {
     public Date getShippedDate() {
         return shippedDate;
     }
-
     public void setShippedDate(Date shippedDate) {
         this.shippedDate = shippedDate;
     }
@@ -182,7 +166,6 @@ public class Order {
     public Date getDeliveredDate() {
         return deliveredDate;
     }
-
     public void setDeliveredDate(Date deliveredDate) {
         this.deliveredDate = deliveredDate;
     }
@@ -190,7 +173,6 @@ public class Order {
     public ICoupon getCouponCode() {
         return couponCode;
     }
-
     public void setCouponCode(ICoupon couponCode) {
         this.couponCode = couponCode;
     }
@@ -198,7 +180,6 @@ public class Order {
     public String getSalesPersonId() {
         return salesPersonId;
     }
-
     public void setSalesPersonId(String salesPersonId) {
         this.salesPersonId = salesPersonId;
     }
@@ -206,7 +187,6 @@ public class Order {
     public String getInternalNotes() {
         return internalNotes;
     }
-
     public void setInternalNotes(String internalNotes) {
         this.internalNotes = internalNotes;
     }
@@ -218,4 +198,5 @@ public class Order {
     public void ship() { status.ship(this);}
 
     public void cancel() {status.cancel(this);}
+
 }
