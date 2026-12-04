@@ -13,10 +13,10 @@ public class CartBuilder {
     private ICoupon coupon;
     private Shipping shipping = new NormalShipping();
     private IPayment payment;
-    private String giftMessage = "";
+    private String giftMessage;
     private final CustomerManager customerManager = CustomerManager.getInstance();
     private final InventoryManager inventoryManager = InventoryManager.getInstance();
-
+    private long pointsToRedeem = 0;
     public CartBuilder setCustomer(int customerId) {
         this.customer = customerManager.findCustomer(customerId);
         return this;
@@ -71,7 +71,12 @@ public class CartBuilder {
         return this;
     }
 
+    public CartBuilder redeemPoints(long pointsToRedeem){
+        this.pointsToRedeem = pointsToRedeem;
+        return this;
+    }
+
     public Cart createCart() {
-        return new Cart(customer, items, coupon, shipping, payment, giftMessage);
+        return new Cart(customer, items, coupon, shipping, payment, giftMessage, pointsToRedeem);
     }
 }

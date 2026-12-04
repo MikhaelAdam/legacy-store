@@ -23,13 +23,18 @@ public class CanceledStatus implements OrderState {
     }
 
     @Override
+    public void deliver(Order order) {
+        logger.log("Order is already cancelled: " + order.getOrderId());
+    }
+
+    @Override
     public double total(Order order) {
         return 0;
     }
 
     @Override
-    public void deliver(Order order) {
-        logger.log("Order is not in SHIPPED status " + order.getOrderId());
-
+    public String asString() {
+        return "CANCELED";
     }
+
 }

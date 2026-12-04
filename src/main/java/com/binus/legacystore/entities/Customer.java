@@ -3,20 +3,18 @@ package com.binus.legacystore.entities;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Customer {
+import static java.lang.Math.floor;
 
+public abstract class Customer {
     private int id;
     private String name;
     private String email;
     private String phoneNumber;
 
     private String street;
-
     private String city;
     private String postalCode;
     private String country;
-
-//    public int customerType;
 
     private double totalSpent;
     private int yearJoined;
@@ -24,7 +22,7 @@ public class Customer {
 
     private String notes;
     private String referralSource;
-//
+
     private String taxId;
     private String contactPerson;
 
@@ -81,38 +79,32 @@ public class Customer {
         this.phoneNumber = phoneNumber;
     }
 
-    public String getStreet() {
-        return street;
-    }
-
-    public void setStreet(String street) {
+    public void setLocation(String street, String city,String postalCode, String country){
         this.street = street;
-    }
-
-    public String getCity() {
-        return city;
-    }
-
-    public void setCity(String city) {
         this.city = city;
-    }
-
-    public String getPostalCode() {
-        return postalCode;
-    }
-
-    public void setPostalCode(String postalCode) {
         this.postalCode = postalCode;
-    }
-
-    public String getCountry() {
-        return country;
-    }
-
-    public void setCountry(String country) {
         this.country = country;
     }
 
+    public void setAddress(String street, String city, String postalCode, String country){
+        this.street = street;
+        this.city = city;
+        this.postalCode = postalCode;
+        this.country = country;
+    }
+
+    public String getStreet() {
+        return street;
+    }
+    public String getCity() {
+        return city;
+    }
+    public String getPostalCode() {
+        return postalCode;
+    }
+    public String getCountry() {
+        return country;
+    }
     public double getTotalSpent() {
         return totalSpent;
     }
@@ -124,7 +116,6 @@ public class Customer {
     public int getYearJoined() {
         return yearJoined;
     }
-
     public void setYearJoined(int yearJoined) {
         this.yearJoined = yearJoined;
     }
@@ -132,7 +123,6 @@ public class Customer {
     public boolean isActive() {
         return isActive;
     }
-
     public void setActive(boolean active) {
         isActive = active;
     }
@@ -140,7 +130,6 @@ public class Customer {
     public String getNotes() {
         return notes;
     }
-
     public void setNotes(String notes) {
         this.notes = notes;
     }
@@ -148,7 +137,6 @@ public class Customer {
     public String getReferralSource() {
         return referralSource;
     }
-
     public void setReferralSource(String referralSource) {
         this.referralSource = referralSource;
     }
@@ -163,5 +151,4 @@ public class Customer {
     public void removeHistory(Integer h){
         orderHistory.remove(h);
     }
-
 }

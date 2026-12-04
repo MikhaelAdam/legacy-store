@@ -2,6 +2,8 @@ package com.binus.legacystore.entities.customers;
 
 import com.binus.legacystore.entities.Customer;
 
+import static java.lang.Math.floor;
+
 public class RegulerCustomer extends Customer {
 
     public RegulerCustomer() {
@@ -18,6 +20,7 @@ public class RegulerCustomer extends Customer {
 
     @Override
     public String getLabel() {
-        return "REGULER";
+            return "REGULER";
     }
+
 }

@@ -33,22 +33,10 @@ public class CustomerBuilder {
         return this;
     }
 
-    public CustomerBuilder setStreet(String street) {
+    public CustomerBuilder setAddress(String street, String city, String postalCode, String country){
         this.street = street;
-        return this;
-    }
-
-    public CustomerBuilder setCity(String city) {
         this.city = city;
-        return this;
-    }
-
-    public CustomerBuilder setPostalCode(String postalCode) {
         this.postalCode = postalCode;
-        return this;
-    }
-
-    public CustomerBuilder setCountry(String country) {
         this.country = country;
         return this;
     }

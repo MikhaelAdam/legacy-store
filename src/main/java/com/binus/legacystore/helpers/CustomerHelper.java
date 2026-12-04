@@ -23,9 +23,6 @@ public class CustomerHelper {
 
     public static void setupEssential(CustomerBuilder builder, Customer customer) {
         customer.setPhoneNumber(builder.getPhoneNumber());
-        customer.setCountry(builder.getCountry());
-        customer.setCity(builder.getCity());
-        customer.setStreet(builder.getStreet());
-        customer.setPostalCode(builder.getPostalCode());
+        customer.setAddress(builder.getCountry(), builder.getCity(), builder.getStreet(), builder.getPostalCode());
     }
 }

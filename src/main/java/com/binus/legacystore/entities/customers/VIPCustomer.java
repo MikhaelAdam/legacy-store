@@ -2,6 +2,8 @@ package com.binus.legacystore.entities.customers;
 
 import com.binus.legacystore.entities.Customer;
 
+import static java.lang.Math.floor;
+
 public class VIPCustomer extends Customer {
     public VIPCustomer() {
     }
@@ -22,4 +24,5 @@ public class VIPCustomer extends Customer {
     public String getLabel() {
         return "VIP";
     }
+
 }

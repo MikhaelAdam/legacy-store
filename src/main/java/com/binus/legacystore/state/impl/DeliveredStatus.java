@@ -24,13 +24,18 @@ public class DeliveredStatus implements OrderState {
     }
 
     @Override
+    public void deliver(Order order) {
+        logger.log("Order is already delivered");
+    }
+
+    @Override
     public double total(Order order) {
         return order.getTotal();
     }
 
     @Override
-    public void deliver(Order order) {
-        logger.log("Order is not in SHIPPED status " + order.getOrderId());
-
+    public String asString() {
+        return "DELIVERED";
     }
+
 }

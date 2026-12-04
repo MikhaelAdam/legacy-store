@@ -2,6 +2,8 @@ package com.binus.legacystore.entities.customers;
 
 import com.binus.legacystore.entities.Customer;
 
+import static java.lang.Math.floor;
+
 public class CorporateCustomer extends Customer {
 
     private String taxId;

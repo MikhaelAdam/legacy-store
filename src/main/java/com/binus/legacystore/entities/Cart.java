@@ -11,15 +11,17 @@ public class Cart {
     private final IPayment payment;
     private final boolean isGift;
     private final String giftMessage;
+    private final double redeemedPoints;
 
-    public Cart(Customer customer, HashMap<Product, Integer> items, ICoupon coupon, Shipping shipping, IPayment payment, String giftMessage) {
+    public Cart(Customer customer, HashMap<Product, Integer> items, ICoupon coupon, Shipping shipping, IPayment payment, String giftMessage, double redeemedPoints) {
         this.customer = customer;
         this.items = items;
         this.coupon = coupon;
         this.shipping = shipping;
         this.payment = payment;
         this.giftMessage = giftMessage;
-        this.isGift = !(giftMessage.isBlank());
+        this.isGift = !(giftMessage == null || giftMessage.isEmpty());
+        this.redeemedPoints = redeemedPoints;
     }
 
     public Customer getCustomer() {
@@ -48,5 +50,9 @@ public class Cart {
 
     public String getGiftMessage() {
         return giftMessage;
+    }
+
+    public double getRedeemedPoints() {
+        return redeemedPoints;
     }
 }

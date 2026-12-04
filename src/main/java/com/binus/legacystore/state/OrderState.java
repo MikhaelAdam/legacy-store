@@ -6,6 +6,7 @@ public interface OrderState {
     void pay(Order order);
     void ship(Order order);
     void cancel(Order order);
-    double total(Order order);
     void deliver(Order order);
+    double total(Order order);
+    String asString();
 }

@@ -35,10 +35,8 @@ class OrderManagerTest {
                 .setName("Alice Wijaya")
                 .setEmail("alice@example.com")
                 .setPhoneNumber("0812-3456-7890")
-                .setStreet("Jl. Sudirman No. 1")
-                .setCity("Jakarta")
-                .setPostalCode("10220")
-                .setCountry("Indonesia")
+                .setAddress("Jl. Sudirman No. 1","Jakarta", "10220", "Indonesia")
+
         );
         customerManager.addCustomer(alice);
 
@@ -46,10 +44,7 @@ class OrderManagerTest {
                 .setName("Bob Santoso")
                 .setEmail("bob@example.com")
                 .setPhoneNumber("0813-1111-2222")
-                .setStreet("Jl. Thamrin No. 5")
-                .setCity("Jakarta")
-                .setPostalCode("10310")
-                .setCountry("Indonesia")
+                .setAddress("Jl. Thamrin No. 5","Jakarta","10310", "Indonesia")
         );
         customerManager.addCustomer(bob);
 
@@ -57,11 +52,8 @@ class OrderManagerTest {
                 .setId(4)
                 .setName("Citra Dewi")
                 .setEmail("citra@example.com")
-                .setStreet("Jl. Margonda Raya No. 100")
                 .setPhoneNumber("0856-7777-8888")
-                .setCity("Depok")
-                .setPostalCode("16424")
-                .setCountry("Indonesia")
+                .setAddress("Jl. Margonda Raya No. 100","Depok","16424","Indonesia")
         );
         customerManager.addCustomer(reguler);
 
@@ -70,11 +62,9 @@ class OrderManagerTest {
                 .setName("PT Maju Jaya")
                 .setEmail("purchasing@majujaya.co.id")
                 .setPhoneNumber("021-555-0000")
-                .setStreet("Jl. HR Rasuna Said Kav. 22")
-                .setCity("Jakarta")
-                .setPostalCode("12950")
-                .setCountry("Indonesia")
-                .setCorpInfo("01.234.567.8-901.000", "Pak Budi")
+                .setAddress("Jl. HR Rasuna Said Kav. 22", "Jakarta", "12950", "Indonesia")
+                .setTaxId("01.234.567.8-901.000")
+                .setContactPerson("Pak Budi")
         );
         customerManager.addCustomer(corp);
 

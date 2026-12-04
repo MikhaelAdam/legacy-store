@@ -60,16 +60,15 @@ public class OrderManager {
             logger.log("ERROR: No valid items in order");
             return null;
         }
+        double finalTotal = queryTotal(cart, result);
 
-        double total = queryTotal(cart, result);
-
-        boolean paymentSuccess = PaymentProcessor.processPayment(cart.getPayment(), customer, total);
+        boolean paymentSuccess = PaymentProcessor.processPayment(cart.getPayment(), customer, finalTotal);
 
         if (payUnsuccessful(paymentSuccess, order)) return null;
 
         addOrder(cart, order, result);
 
-        customer.setTotalSpent(customer.getTotalSpent() + total);
+        customer.setTotalSpent(customer.getTotalSpent() + finalTotal);
         customer.addHistory(order.getOrderId());
 
         emailService.sendOrderConfirmation(customer, order);
@@ -222,6 +221,8 @@ public class OrderManager {
         if (c != null) {
             emailService.sendShipmentNotification(c, order);
         }
+        order.deliver();
+        emailService.sendDeliveryNotification(c, order);
         return true;
     }
 

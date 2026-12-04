@@ -77,7 +77,7 @@ public class InvoiceGenerator extends PrintGenerator {
 
         sb.append("Payment Method: ").append(order.getPaymentType().asString()).append("\n");
         sb.append("Shipping Method: ").append(order.getShippingMethod().asString()).append("\n");
-        sb.append("Status: ").append(order.getStatus()).append("\n");
+        sb.append("Status: ").append(order.getStatus().asString()).append("\n");
 
         if (order.isGift()) {
             sb.append("\n*** GIFT ORDER ***\n");

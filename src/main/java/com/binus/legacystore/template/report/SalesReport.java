@@ -51,7 +51,7 @@ public class SalesReport extends ReportGenerator {
         sb.append("----------------------------------------------------\n");
         for (Order o : manager.getOrders()) {
             sb.append("Order #").append(o.getOrderId());
-            sb.append(" - ").append(o.getStatus());
+            sb.append(" - ").append(o.getStatus().asString());
             sb.append(" - Rp ").append(o.getTotal());
             sb.append("\n");
         }

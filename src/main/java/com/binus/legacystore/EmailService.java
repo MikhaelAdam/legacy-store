@@ -68,7 +68,18 @@ public class EmailService {
         body.append("Your order has shipped!\n\n");
         body.append("Order #: ").append(order.getOrderId()).append("\n");
         body.append("Tracking Number: ").append(order.getTrackingNumber()).append("\n");
-        body.append("Shipping Method: ").append(order.getShippingMethod()).append("\n\n");
+        body.append("Shipping Method: ").append(order.getShippingMethod().asString()).append("\n\n");
+        body.append("Best regards,\nLegacy Store Team");
+        sendEmail(customer.getEmail(), subject, body.toString());
+    }
+    public void sendDeliveryNotification(Customer customer, Order order) {
+        String subject = "Your Order #" + order.getOrderId() + " Has Been Delivered";
+        StringBuilder body = new StringBuilder();
+        body.append("Dear ").append(customer.getName()).append(",\n\n");
+        body.append("Your order has been delivered!\n\n");
+        body.append("Order #: ").append(order.getOrderId()).append("\n");
+        body.append("Tracking Number: ").append(order.getTrackingNumber()).append("\n");
+        body.append("Shipping Method: ").append(order.getShippingMethod().asString()).append("\n\n");
         body.append("Best regards,\nLegacy Store Team");
         sendEmail(customer.getEmail(), subject, body.toString());
     }

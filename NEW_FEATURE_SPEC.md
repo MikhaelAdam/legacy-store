@@ -1,4 +1,4 @@
-# NEW FEATURE SPECIFICATION
+    # NEW FEATURE SPECIFICATION
 ## Customer Loyalty Points Program
 
 The marketing team has asked you to add a Loyalty Points system. This is your "Implementing New Features" deliverable. You must implement this using strict Test-Driven Development (Red-Green-Refactor).

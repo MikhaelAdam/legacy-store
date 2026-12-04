@@ -22,13 +22,20 @@ public class ShippedStatus implements OrderState {
     }
 
     @Override
+    public void deliver(Order order) {
+        logger.log("Delivering order...");
+        logger.log("Order has been delivered: "+ order.getOrderId() +"\n");
+        order.setStatus(new DeliveredStatus());
+    }
+
+    @Override
     public double total(Order order) {
         return order.getTotal();
     }
 
     @Override
-    public void deliver(Order order) {
-        logger.log("Order is being delivered "+ order.getOrderId());
-        order.setStatus(new DeliveredStatus());
+    public String asString() {
+        return "SHIPPED";
     }
+
 }

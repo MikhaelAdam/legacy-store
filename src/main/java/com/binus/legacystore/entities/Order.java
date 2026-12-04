@@ -38,10 +38,21 @@ public class Order {
     private String salesPersonId;
     private String internalNotes;
 
+
     public Order() {
         this.setOrderDate(new Date());
         this.setStatus(new PendingStatus());
     }
+
+    public void pay(){
+        status.pay(this);
+    }
+
+    public void ship() { status.ship(this);}
+
+    public void cancel() {status.cancel(this);}
+
+    public void deliver() {status.deliver(this);}
 
     public int getOrderId() {
         return orderId;
@@ -135,10 +146,7 @@ public class Order {
         return giftMessage;
     }
     public void setGiftMessage(String giftMessage) {
-        if (giftMessage.isBlank()){
-            this.isGift = false;
-        }
-        this.isGift = true;
+        this.isGift = !(giftMessage == null || giftMessage.isEmpty());
         this.giftMessage = giftMessage;
     }
 
@@ -191,12 +199,6 @@ public class Order {
         this.internalNotes = internalNotes;
     }
 
-    public void pay(){
-        status.pay(this);
-    }
 
-    public void ship() { status.ship(this);}
-
-    public void cancel() {status.cancel(this);}
 
 }

@@ -15,10 +15,7 @@ class CustomerManagerTest {
                 .setName("Alice Wijaya")
                 .setEmail("alice@example.com")
                 .setPhoneNumber("0812-3456-7890")
-                .setStreet("Jl. Sudirman No. 1")
-                .setCity("Jakarta")
-                .setPostalCode("10220")
-                .setCountry("Indonesia")
+                .setAddress("Jl. Sudirman No. 1","Jakarta", "10220", "Indonesia")
         );
         manager.addCustomer(alice);
 

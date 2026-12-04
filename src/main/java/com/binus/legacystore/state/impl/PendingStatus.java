@@ -1,15 +1,19 @@
 package com.binus.legacystore.state.impl;
 
 import com.binus.legacystore.Logger;
+import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
+import com.binus.legacystore.managers.CustomerManager;
+import com.binus.legacystore.managers.LoyaltyPointsManager;
 import com.binus.legacystore.state.OrderState;
 
 public class PendingStatus implements OrderState {
     private final Logger logger = new Logger("[ORDER]");
-
+    private final LoyaltyPointsManager pointsManager  = LoyaltyPointsManager.getInstance();
     @Override
     public void pay(Order order) {
         logger.log("Order is PAID: " + order.getOrderId());
+        Customer c = CustomerManager.getInstance().findCustomer(order.getCustomerId());
         order.setStatus(new PaidStatus());
     }
 
@@ -25,12 +29,18 @@ public class PendingStatus implements OrderState {
     }
 
     @Override
+    public void deliver(Order order) {
+        logger.log("Order is not shipped: " + order.getOrderId());
+    }
+
+    @Override
     public double total(Order order) {
         return order.getTotal();
     }
 
     @Override
-    public void deliver(Order order) {
-        logger.log("Order is not in SHIPPED status " + order.getOrderId());
+    public String asString() {
+        return "PENDING";
     }
+
 }
