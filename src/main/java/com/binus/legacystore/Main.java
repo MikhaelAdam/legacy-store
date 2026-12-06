@@ -42,6 +42,7 @@ public class Main {
                 .setEmail("bob@example.com")
                 .setPhoneNumber("0813-1111-2222")
                 .setAddress("Jl. Thamrin No. 5","Jakarta","10310", "Indonesia")
+
         );
         manager.addCustomer(bob);
 
@@ -81,6 +82,7 @@ public class Main {
                 .addItem(102, 2)
                 .setPayment(new CreditCardPayment())
                 .setShipping(new RegularShipping())
+                .redeemPoints(3)
                 .createCart();
         Order aliceOrder = manager.createOrder(aliceCart);
 

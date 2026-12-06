@@ -25,4 +25,9 @@ public class VIPCustomer extends Customer {
         return "VIP";
     }
 
+    @Override
+    public double earnablePoints(double finalTotal) {
+        return floor(finalTotal/10000 * 2);
+    }
+
 }

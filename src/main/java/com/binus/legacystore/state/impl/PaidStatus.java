@@ -1,12 +1,17 @@
 package com.binus.legacystore.state.impl;
 
 import com.binus.legacystore.Logger;
+import com.binus.legacystore.entities.Customer;
 import com.binus.legacystore.entities.Order;
+import com.binus.legacystore.helpers.PaymentProcessor;
+import com.binus.legacystore.managers.CustomerManager;
+import com.binus.legacystore.managers.LoyaltyPointsManager;
 import com.binus.legacystore.state.OrderState;
 
 public class PaidStatus implements OrderState {
     private final Logger logger = new Logger("[ORDER]");
-
+    private final LoyaltyPointsManager pointsManager = LoyaltyPointsManager.getInstance();
+    private final CustomerManager customerManager = CustomerManager.getInstance();
     @Override
     public void pay(Order order) {
         logger.log("Order not in PAID status: " + order.getOrderId());
@@ -22,7 +27,11 @@ public class PaidStatus implements OrderState {
     @Override
     public void cancel(Order order) {
         logger.log("Order cancelled: " + order.getOrderId());
-        order.setStatus( new CanceledStatus());
+        if (!PaymentProcessor.refundPayment(order.getPaymentType(), order.getCustomerId(), order.getRedeemedTotal())){
+            logger.log("Order cant be refunded");
+        }
+        pointsManager.cancelRedemption(customerManager.findCustomer(order.getCustomerId()));
+        order.setStatus(new CanceledStatus());
     }
 
     @Override

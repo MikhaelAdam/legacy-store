@@ -3,8 +3,6 @@ package com.binus.legacystore.entities;
 import java.util.ArrayList;
 import java.util.List;
 
-import static java.lang.Math.floor;
-
 public abstract class Customer {
     private int id;
     private String name;
@@ -25,6 +23,10 @@ public abstract class Customer {
 
     private String taxId;
     private String contactPerson;
+
+    private double loyaltyPoint = 0;
+    private double previouslyEarnedPoint = 0;
+    private double previouslyRedeemedPoint = 0;
 
     private final List<Integer> orderHistory = new ArrayList<>();
 
@@ -150,5 +152,28 @@ public abstract class Customer {
     }
     public void removeHistory(Integer h){
         orderHistory.remove(h);
+    }
+
+    public abstract double earnablePoints(double finalTotal);
+
+    private double getLoyaltyPoint() {
+        return loyaltyPoint;
+    }
+
+    public void addPoints(double loyaltyPoint) {
+        this.loyaltyPoint += loyaltyPoint;
+        this.previouslyEarnedPoint = loyaltyPoint;
+    }
+    public void redeemPoints(double loyaltyPoint) {
+        this.loyaltyPoint -= loyaltyPoint;
+        this.previouslyRedeemedPoint = loyaltyPoint;
+    }
+
+    public double getPreviouslyEarnedPoint() {
+        return previouslyEarnedPoint;
+    }
+
+    public double getPreviouslyRedeemedPoint() {
+        return previouslyRedeemedPoint;
     }
 }

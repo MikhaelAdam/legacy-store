@@ -24,7 +24,27 @@ public class LoyaltyPointsManager {
     }
 
     public boolean toggleDoublePoints(){
-        return (doublePointsToggle = !doublePointsToggle);
+        doublePointsToggle = !doublePointsToggle;
+        return doublePointsToggle;
+    }
+    public boolean toggleDoublePoints(boolean state){
+        doublePointsToggle = state;
+        return doublePointsToggle;
+    }
+
+    public void earnPoints(Customer customer, double total){
+        if (customer == null) return;
+        double earnable = customer.earnablePoints(total) * (doublePointsToggle ? 2 : 1);
+        customer.addPoints(earnable);
+    }
+    public void redeemPoints(Customer customer, double pointsToRedeem){
+        if (customer == null) return;
+        customer.redeemPoints(pointsToRedeem);
+    }
+    public void cancelRedemption(Customer customer){
+        if (customer == null) return;
+        customer.redeemPoints(customer.getPreviouslyEarnedPoint());
+        customer.addPoints(customer.getPreviouslyRedeemedPoint());
     }
 
 }

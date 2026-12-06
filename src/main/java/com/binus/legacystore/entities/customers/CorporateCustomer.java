@@ -29,6 +29,11 @@ public class CorporateCustomer extends Customer {
         return "CORPORATE";
     }
 
+    @Override
+    public double earnablePoints(double finalTotal) {
+        return floor(finalTotal/10000 * 1.2);
+    }
+
     public String getTaxId() {
         return taxId;
     }

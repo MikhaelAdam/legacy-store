@@ -14,6 +14,12 @@ public class PendingStatus implements OrderState {
     public void pay(Order order) {
         logger.log("Order is PAID: " + order.getOrderId());
         Customer c = CustomerManager.getInstance().findCustomer(order.getCustomerId());
+        if (c.getLabel().equalsIgnoreCase("REGULER")){
+            pointsManager.earnPoints(c, order.getSubtotal());
+        }else {
+            pointsManager.earnPoints(c, order.getTotal());
+        }
+        pointsManager.redeemPoints(c, order.getPointsToRedeem());
         order.setStatus(new PaidStatus());
     }
 
@@ -25,7 +31,7 @@ public class PendingStatus implements OrderState {
     @Override
     public void cancel(Order order) {
         logger.log("Order cancelled: " + order.getOrderId());
-        order.setStatus( new CanceledStatus());
+        order.setStatus(new CanceledStatus());
     }
 
     @Override

@@ -20,6 +20,7 @@ public class Order {
     private double shipping;
     private double tax;
     private double total;
+    private double redeemedTotal;
 
     private IPayment paymentType;
     private Shipping shippingMethod;
@@ -38,6 +39,7 @@ public class Order {
     private String salesPersonId;
     private String internalNotes;
 
+    private double pointsToRedeem = 0;
 
     public Order() {
         this.setOrderDate(new Date());
@@ -200,5 +202,17 @@ public class Order {
     }
 
 
+    public double getPointsToRedeem() {
+        return pointsToRedeem;
+    }
+    public void setPointsToRedeem(double pointsToRedeem) {
+        this.pointsToRedeem = pointsToRedeem;
+    }
 
+    public double getRedeemedTotal() {
+        return redeemedTotal;
+    }
+    public void setRedeemedTotal(double redeemedTotal) {
+        this.redeemedTotal = redeemedTotal;
+    }
 }

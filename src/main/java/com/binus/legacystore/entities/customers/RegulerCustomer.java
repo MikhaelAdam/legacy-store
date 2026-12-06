@@ -23,4 +23,9 @@ public class RegulerCustomer extends Customer {
             return "REGULER";
     }
 
+    @Override
+    public double earnablePoints(double finalTotal) {
+        return floor(finalTotal/10000 * 1);
+    }
+
 }

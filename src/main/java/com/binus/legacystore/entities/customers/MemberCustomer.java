@@ -22,4 +22,9 @@ public class MemberCustomer extends Customer {
         return "MEMBER";
     }
 
+    @Override
+    public double earnablePoints(double finalTotal) {
+        return floor(finalTotal/10000 * 1.5);
+    }
+
 }

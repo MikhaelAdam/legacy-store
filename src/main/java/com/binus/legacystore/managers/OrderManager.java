@@ -2,11 +2,16 @@ package com.binus.legacystore.managers;
 
 import com.binus.legacystore.*;
 import com.binus.legacystore.entities.*;
+import com.binus.legacystore.helpers.LoyaltyCalculator;
 import com.binus.legacystore.helpers.PaymentProcessor;
+import com.binus.legacystore.params.OrderResult;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+
+import static com.binus.legacystore.helpers.OrderQuery.queryDiscount;
+import static com.binus.legacystore.helpers.OrderQuery.queryTax;
+import static com.binus.legacystore.helpers.OrderQuery.queryShipping;
 
 public class OrderManager {
 
@@ -19,6 +24,7 @@ public class OrderManager {
     private static volatile OrderManager instance;
     private final CustomerManager customerManager = CustomerManager.getInstance();
     private final InventoryManager inventory = InventoryManager.getInstance();
+    private final LoyaltyPointsManager pointsManager = LoyaltyPointsManager.getInstance();
 
     public static OrderManager getInstance() {
         OrderManager result = instance;
@@ -54,7 +60,7 @@ public class OrderManager {
         order.setOrderId(nextOrderId++);
         order.setCustomerId(customer.getId());
 
-        OrderResult result = getOrderResult(cart, order);
+        OrderResult result = OrderResult.getOrderResult(cart, order);
 
         if (order.getItems().isEmpty()) {
             logger.log("ERROR: No valid items in order");
@@ -64,7 +70,7 @@ public class OrderManager {
 
         boolean paymentSuccess = PaymentProcessor.processPayment(cart.getPayment(), customer, finalTotal);
 
-        if (payUnsuccessful(paymentSuccess, order)) return null;
+        if (paymentUnsuccessful(paymentSuccess, order)) return null;
 
         addOrder(cart, order, result);
 
@@ -77,7 +83,7 @@ public class OrderManager {
         return order;
     }
 
-    private boolean payUnsuccessful(boolean paymentSuccess, Order order) {
+    private boolean paymentUnsuccessful(boolean paymentSuccess, Order order) {
         if (!paymentSuccess) {
             for (OrderItem item : order.getItems()) {
                 for (Product p : inventory.getAllProducts()) {
@@ -100,64 +106,7 @@ public class OrderManager {
                 queryTax(result, queryDiscount(cart.getCustomer(), result, cart.getCoupon()));
     }
 
-    private static double queryTax(OrderResult result, double discount) {
-        return (result.subtotal() - discount) * 0.11;
-    }
 
-    private static double queryDiscount(Customer customer, OrderResult result, ICoupon coupon) {
-        return customer.getDiscount(result.subtotal()) + (coupon != null ? coupon.applyCoupon(result.subtotal(), customer) : 0);
-    }
-
-    private double queryShipping(Cart cart, OrderResult result){
-        return cart.getShipping().weightCost(result.totalWeight());
-    }
-
-    private OrderResult getOrderResult(Cart cart, Order order) {
-        double subtotal = 0;
-        double totalWeight = 0;
-
-        for (Map.Entry<Product, Integer> entry : cart.getItems().entrySet()) {
-            int productId = entry.getKey().getProductId();
-            int quantity = entry.getValue();
-
-            Product product = null;
-            for (Product p : inventory.getAllProducts()) {
-                if (p.getProductId() == productId) {
-                    product = p;
-                    break;
-                }
-            }
-            if (product == null) {
-                logger.log("Product not found: " + productId);
-                continue;
-            }
-            if (!product.isAvailable()) {
-                logger.log("Product not available: " + product.getName());
-                continue;
-            }
-            if (product.getStockQuantity() < quantity) {
-                logger.log("Insufficient stock for: " + product.getName());
-                continue;
-            }
-
-            OrderItem item = new OrderItem();
-            item.productId = productId;
-            item.productName = product.getName();
-            item.quantity = quantity;
-            item.unitPrice = product.getPrice();
-            item.subtotal = product.getPrice() * quantity;
-            order.addItem(item);
-
-            subtotal += item.subtotal;
-            totalWeight += product.getWeight() * quantity;
-
-            product.setStockQuantity(product.getStockQuantity() - quantity);
-        }
-        return new OrderResult(subtotal, totalWeight);
-    }
-
-    private record OrderResult(double subtotal, double totalWeight) {
-    }
 
     private void addOrder(Cart cart, Order order, OrderResult result) {
         order.setSubtotal(result.subtotal());
@@ -168,8 +117,10 @@ public class OrderManager {
         order.setPaymentType(cart.getPayment());
         order.setShippingMethod(cart.getShipping());
         order.setCouponCode(cart.getCoupon());
-        order.pay();
+        order.setPointsToRedeem(LoyaltyCalculator.redeemablePoints(cart.getRedeemedPoints(), order.getTotal()));
         order.setGiftMessage(cart.getGiftMessage());
+        order.setRedeemedTotal(order.getTotal() - (LoyaltyCalculator.redeemablePoints(order.getPointsToRedeem(), order.getTotal()) * 100));
+        order.pay();
         orders.add(order);
     }
 
@@ -186,18 +137,12 @@ public class OrderManager {
             logger.log("Order not found: " + orderId);
             return false;
         }
-//        if (order.getStatus().equals("SHIPPED") || order.getStatus().equals("DELIVERED")) {
-//            logger.log("Cannot cancel order in status: " + order.getStatus());
-//            return false;
-//        }
-
         for (OrderItem item : order.getItems()) {
             Product p =  inventory.findById(item.productId);
             if (p != null) {
                 p.setStockQuantity(p.getStockQuantity() + item.quantity);
             }
         }
-
         Customer c = customerManager.findCustomer(order.getCustomerId());
         if (c != null) {
             c.setTotalSpent(c.getTotalSpent() - order.getTotal());
@@ -211,10 +156,7 @@ public class OrderManager {
     public boolean shipOrder(int orderId, String trackingNumber) {
         Order order = findOrder(orderId);
         if (order == null) return false;
-//        if (!order.getStatus().equals("PAID")) {
-//            logger.log("Order not in PAID status: " + orderId);
-//            return false;
-//        }
+
         order.setTrackingNumber(trackingNumber);
         order.ship();
         Customer c = customerManager.findCustomer(order.getCustomerId());
@@ -229,19 +171,6 @@ public class OrderManager {
 
     public ArrayList<Order> getAllOrders() {
         return new ArrayList<>(orders);
-    }
-
-    public double getCustomerTotalSpent(int customerId) {
-        Customer c = customerManager.findCustomer(customerId);
-        if (c == null) return 0;
-        double total = 0;
-        for (Order o : getAllOrders()) {
-            // add state interface
-            if (o.getCustomerId() == customerId) {
-                total += o.getStatus().total(o);
-            }
-        }
-        return total;
     }
 
 }

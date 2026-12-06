@@ -15,9 +15,9 @@ public class PaymentProcessor {
         return payment.processPayment(customer, amount);
     }
 
-    public boolean refundPayment(IPayment paymentType, Customer customer, double amount) {
+    public static boolean refundPayment(IPayment paymentType, int customerID, double amount) {
         new Logger("[PAY]").log("Refund requested for " + paymentType + " of Rp " + amount);
-        // TODO: implement actual refund logic
+        paymentType.refundPayment(customerID, amount);
         return true;
     }
 
