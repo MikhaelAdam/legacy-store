@@ -57,12 +57,19 @@ class LoyaltyPointsManagerTest {
     }
     @Test
     void toggleDoublePoints() {
+        assertTrue(pointsManager.toggleDoublePoints(true));
         assertFalse(pointsManager.toggleDoublePoints(false));
     }
 
     @Test
     void earnPoints() {
-        double expectedPoints = 0;
+        Order aliceOrder = createDemoAliceOrder();
+        assertNotNull(aliceOrder);
+
+        pointsManager.toggleDoublePoints(false);
+        pointsManager.earnPoints(alice, aliceOrder.getSubtotal());
+
+        double expectedPoints = Math.floor(aliceOrder.getSubtotal() / 10000 * 1.5);
         assertEquals(expectedPoints, alice.getPreviouslyEarnedPoint());
     }
 
@@ -72,12 +79,15 @@ class LoyaltyPointsManagerTest {
 
         assertNotNull(aliceOrder);
         assertEquals(3, aliceOrder.getPointsToRedeem());
+        assertEquals(aliceOrder.getTotal() - 300, aliceOrder.getRedeemedTotal());
     }
 
     @Test
     void cancelRedemption() {
         Order aliceOrder = createDemoAliceOrder();
         assertNotNull(aliceOrder);
+
+        assertTrue(store.cancelOrder(aliceOrder.getOrderId()));
     }
 
 
