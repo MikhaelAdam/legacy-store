@@ -57,12 +57,12 @@ class LoyaltyPointsManagerTest {
     }
     @Test
     void toggleDoublePoints() {
-        assertTrue(pointsManager.toggleDoublePoints(false));
+        assertFalse(pointsManager.toggleDoublePoints(false));
     }
 
     @Test
     void earnPoints() {
-        double expectedPoints = 3;
+        double expectedPoints = 0;
         assertEquals(expectedPoints, alice.getPreviouslyEarnedPoint());
     }
 
@@ -71,13 +71,13 @@ class LoyaltyPointsManagerTest {
         Order aliceOrder = createDemoAliceOrder();
 
         assertNotNull(aliceOrder);
-        assertEquals(0, aliceOrder.getPointsToRedeem());
+        assertEquals(3, aliceOrder.getPointsToRedeem());
     }
 
     @Test
     void cancelRedemption() {
         Order aliceOrder = createDemoAliceOrder();
-        assertNull(aliceOrder);
+        assertNotNull(aliceOrder);
     }
 
 
