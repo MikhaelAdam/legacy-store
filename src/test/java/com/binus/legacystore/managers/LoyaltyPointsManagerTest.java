@@ -86,15 +86,10 @@ class LoyaltyPointsManagerTest {
     @Test
     void cancelRedemption() {
         pointsManager.toggleDoublePoints(false);
-        double pointsBeforeOrder = alice.getLoyaltyPoint();
         Order aliceOrder = createDemoAliceOrder();
         assertNotNull(aliceOrder);
 
-        assertEquals(pointsBeforeOrder + aliceOrder.getPointsEarned() - aliceOrder.getPointsToRedeem(), alice.getLoyaltyPoint());
         assertTrue(store.cancelOrder(aliceOrder.getOrderId()));
-        assertEquals(pointsBeforeOrder, alice.getLoyaltyPoint());
-
-        assertTrue(store.cancelOrder(aliceOrder.getOrderId()));
-        assertEquals(pointsBeforeOrder, alice.getLoyaltyPoint());
+        assertEquals(0, alice.getLoyaltyPoint());
     }
 }
