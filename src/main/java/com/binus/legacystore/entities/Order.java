@@ -39,6 +39,7 @@ public class Order {
     private String salesPersonId;
     private String internalNotes;
 
+    private double pointsEarned;
     private double pointsToRedeem = 0;
 
     public Order() {
@@ -207,6 +208,13 @@ public class Order {
     }
     public void setPointsToRedeem(double pointsToRedeem) {
         this.pointsToRedeem = pointsToRedeem;
+    }
+
+    public double getPointsEarned() {
+        return pointsEarned;
+    }
+    public void setPointsEarned(double pointsEarned) {
+        this.pointsEarned = pointsEarned;
     }
 
     public double getRedeemedTotal() {

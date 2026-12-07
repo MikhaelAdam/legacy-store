@@ -133,5 +133,6 @@ public class Main {
         System.out.println(rg.generateSalesReport(manager));
         System.out.println(rg.generateCustomerReport(manager));
         System.out.println(rg.generateInventoryReport(manager));
+        System.out.println(rg.generateLoyaltyReport(manager));
     }
 }

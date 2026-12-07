@@ -156,8 +156,15 @@ public abstract class Customer {
 
     public abstract double earnablePoints(double finalTotal);
 
-    private double getLoyaltyPoint() {
+    public double getLoyaltyPoint() {
         return loyaltyPoint;
+    }
+
+    public void reverseOrderPoints(double earnedPoints, double redeemedPoints) {
+        if (earnedPoints < 0 || redeemedPoints < 0) {
+            throw new IllegalArgumentException("Points cannot be negative");
+        }
+        loyaltyPoint += redeemedPoints - earnedPoints;
     }
 
     public void addPoints(double loyaltyPoint) {

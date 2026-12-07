@@ -30,7 +30,10 @@ public class PaidStatus implements OrderState {
         if (!PaymentProcessor.refundPayment(order.getPaymentType(), order.getCustomerId(), order.getRedeemedTotal())){
             logger.log("Order cant be refunded");
         }
-        pointsManager.cancelRedemption(customerManager.findCustomer(order.getCustomerId()));
+        pointsManager.cancelRedemption(
+                customerManager.findCustomer(order.getCustomerId()),
+                order.getPointsEarned(),
+                order.getPointsToRedeem());
         order.setStatus(new CanceledStatus());
     }
 

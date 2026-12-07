@@ -19,8 +19,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class LoyaltyPointsManagerTest {
 
-    private static LoyaltyPointsManager pointsManager = LoyaltyPointsManager.getInstance();
-    private static Store store = new Store();
+    private static final LoyaltyPointsManager pointsManager = LoyaltyPointsManager.getInstance();
+    private static final Store store = new Store();
     private static Customer alice;
 
     @BeforeAll
@@ -63,14 +63,15 @@ class LoyaltyPointsManagerTest {
 
     @Test
     void earnPoints() {
+        pointsManager.toggleDoublePoints(false);
         Order aliceOrder = createDemoAliceOrder();
         assertNotNull(aliceOrder);
 
-        pointsManager.toggleDoublePoints(false);
-        pointsManager.earnPoints(alice, aliceOrder.getSubtotal());
-
         double expectedPoints = Math.floor(aliceOrder.getSubtotal() / 10000 * 1.5);
-        assertEquals(expectedPoints, alice.getPreviouslyEarnedPoint());
+        assertEquals(expectedPoints, aliceOrder.getPointsEarned(), 0.001);
+
+        pointsManager.earnPoints(alice, aliceOrder.getSubtotal());
+        assertEquals(expectedPoints, alice.getPreviouslyEarnedPoint(), 0.001);
     }
 
     @Test
@@ -84,11 +85,16 @@ class LoyaltyPointsManagerTest {
 
     @Test
     void cancelRedemption() {
+        pointsManager.toggleDoublePoints(false);
+        double pointsBeforeOrder = alice.getLoyaltyPoint();
         Order aliceOrder = createDemoAliceOrder();
         assertNotNull(aliceOrder);
 
+        assertEquals(pointsBeforeOrder + aliceOrder.getPointsEarned() - aliceOrder.getPointsToRedeem(), alice.getLoyaltyPoint());
         assertTrue(store.cancelOrder(aliceOrder.getOrderId()));
+        assertEquals(pointsBeforeOrder, alice.getLoyaltyPoint());
+
+        assertTrue(store.cancelOrder(aliceOrder.getOrderId()));
+        assertEquals(pointsBeforeOrder, alice.getLoyaltyPoint());
     }
-
-
 }

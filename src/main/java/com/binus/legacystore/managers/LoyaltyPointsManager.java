@@ -41,10 +41,9 @@ public class LoyaltyPointsManager {
         if (customer == null) return;
         customer.redeemPoints(pointsToRedeem);
     }
-    public void cancelRedemption(Customer customer){
+    public void cancelRedemption(Customer customer, double pointsEarned, double pointsRedeemed){
         if (customer == null) return;
-        customer.redeemPoints(customer.getPreviouslyEarnedPoint());
-        customer.addPoints(customer.getPreviouslyRedeemedPoint());
+        customer.reverseOrderPoints(pointsEarned, pointsRedeemed);
     }
 
 }
