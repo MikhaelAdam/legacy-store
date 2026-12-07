@@ -46,6 +46,8 @@ public class LoyaltyReport extends ReportGenerator {
             sb.append(c.getId()).append(" - ").append(c.getName());
             sb.append(" (").append(c.getLabel()).append(")");
             sb.append(" - Loyalty Points: ").append(c.getLoyaltyPoint());
+            sb.append(" - Lifetime Earned Points: ").append(c.getPreviouslyEarnedPoint());
+            sb.append(" - Lifetime Redeemed Points: ").append(c.getPreviouslyRedeemedPoint());
             sb.append("\n");
         }
         sb.append("====================================================\n");
