@@ -1,0 +1,848 @@
+@startuml
+class com.binus.legacystore.Logger {
++ {static} int LEVEL_DEBUG
++ {static} int LEVEL_INFO
++ {static} int LEVEL_WARN
++ {static} int LEVEL_ERROR
+- String prefix
++ void log(String)
++ void logWithLevel(int,String)
++ void debug(String)
++ void warn(String)
++ void error(String)
++ void notifyRecipient(String,String)
++ boolean sendThroughChannel(String,String)
+}
+
+
+interface com.binus.legacystore.factory.IPFactory {
+~ Product create(String,double)
+~ Product create(String,double,double,int)
+}
+
+class com.binus.legacystore.entities.OrderItem {
++ int productId
++ String productName
++ int quantity
++ double unitPrice
++ double subtotal
++ double itemDiscount
++ String notes
+}
+
+class com.binus.legacystore.entities.Cart {
+- Customer customer
+- HashMap<Product,Integer> items
+- ICoupon coupon
+- Shipping shipping
+- IPayment payment
+- boolean isGift
+- String giftMessage
+- double redeemedPoints
++ Customer getCustomer()
++ HashMap<Product,Integer> getItems()
++ ICoupon getCoupon()
++ Shipping getShipping()
++ IPayment getPayment()
++ boolean isGift()
++ String getGiftMessage()
++ double getRedeemedPoints()
+}
+
+
+interface com.binus.legacystore.entities.IOrderPrint {
+~ String createHeader()
+~ String createBody()
+}
+
+class com.binus.legacystore.state.impl.ShippedStatus {
+- Logger logger
++ void pay(Order)
++ void ship(Order)
++ void cancel(Order)
++ void deliver(Order)
++ double total(Order)
++ String asString()
+}
+
+
+class com.binus.legacystore.template.report.InventoryReport {
+# String createHeader(Store)
+# String createBody(Store)
+}
+
+class com.binus.legacystore.factory.customer.RegulerFactory {
+- CustomerManager manager
++ RegulerCustomer create(CustomerBuilder)
+}
+
+
+class com.binus.legacystore.entities.products.FoodProduct {
++ String getCategoryLabel()
+}
+
+class com.binus.legacystore.entities.payments.BankTransferPayment {
+- Logger logger
++ boolean processPayment(Customer,double)
++ String asString()
++ boolean refundPayment(int,double)
+}
+
+
+class com.binus.legacystore.entities.shipping.RegularShipping {
++ double weightCost(double)
++ String asString()
+}
+
+class com.binus.legacystore.entities.customers.MemberCustomer {
++ double getDiscount(double)
++ String getLabel()
++ double earnablePoints(double)
+}
+
+class com.binus.legacystore.factory.customer.MemberFactory {
+- CustomerManager manager
++ Customer create(CustomerBuilder)
+}
+
+
+class com.binus.legacystore.entities.payments.EWalletPayment {
+- Logger logger
++ boolean processPayment(Customer,double)
++ String asString()
++ boolean refundPayment(int,double)
+}
+
+
+class com.binus.legacystore.template.print.InvoiceGenerator {
+# String createHeader(Order,Customer)
+# String createBody(Order,Customer)
+}
+
+class com.binus.legacystore.state.impl.DeliveredStatus {
+- Logger logger
++ void pay(Order)
++ void ship(Order)
++ void cancel(Order)
++ void deliver(Order)
++ double total(Order)
++ String asString()
+}
+
+
+class com.binus.legacystore.entities.shipping.OvernightShipping {
++ double weightCost(double)
++ String asString()
+}
+
+class com.binus.legacystore.entities.products.ElectronicProduct {
++ String getCategoryLabel()
+}
+
+class com.binus.legacystore.helpers.CustomerHelper {
++ {static} boolean isExist(int,CustomerManager)
++ {static} boolean isExist(int)
++ {static} void setupEssential(CustomerBuilder,Customer)
+}
+
+class com.binus.legacystore.factory.product.ClothingFactory {
+- InventoryManager manager
++ Product create(String,double)
++ Product create(String,double,double,int)
+}
+
+
+class com.binus.legacystore.managers.OrderManager {
++ List<Order> orders
+- int nextOrderId
+- EmailService emailService
+- Logger logger
+- {static} OrderManager instance
+- CustomerManager customerManager
+- InventoryManager inventory
+- LoyaltyPointsManager pointsManager
++ {static} OrderManager getInstance()
++ Order createOrder(Cart)
+- boolean paymentUnsuccessful(boolean,Order)
+- double queryTotal(Cart,OrderResult)
+- void addOrder(Cart,Order,OrderResult)
++ Order findOrder(int)
++ boolean cancelOrder(int)
++ boolean shipOrder(int,String)
++ ArrayList<Order> getAllOrders()
+}
+
+
+class com.binus.legacystore.entities.coupon.VIPOnlyCoupon {
++ double applyCoupon(double,Customer)
++ String getCode()
+}
+
+class com.binus.legacystore.entities.shipping.NormalShipping {
++ double weightCost(double)
++ String asString()
+}
+
+class com.binus.legacystore.entities.customers.CorporateCustomer {
+- String taxId
+- String contactPerson
++ double getDiscount(double)
++ String getLabel()
++ double earnablePoints(double)
++ String getTaxId()
++ void setTaxId(String)
++ String getContactPerson()
++ void setContactPerson(String)
+}
+
+
+class com.binus.legacystore.entities.coupon.Corporate5Coupon {
++ double applyCoupon(double,Customer)
++ String getCode()
+}
+
+class com.binus.legacystore.params.OrderResult {
+- double subtotal
+- double totalWeight
+- {static} Logger logger
+- {static} OrderManager instance
+- {static} InventoryManager inventory
++ {static} OrderResult getOrderResult(Cart,Order)
++ double subtotal()
++ double totalWeight()
+}
+
+
+class com.binus.legacystore.EmailService {
+- String smtpHost
+- int smtpPort
+- String fromAddress
++ void sendEmail(String,String,String)
++ void sendOrderConfirmation(Customer,Order)
++ void sendShipmentNotification(Customer,Order)
++ void sendDeliveryNotification(Customer,Order)
+}
+
+
+class com.binus.legacystore.managers.LoyaltyPointsManager {
+- boolean doublePointsToggle
+- {static} LoyaltyPointsManager instance
++ {static} LoyaltyPointsManager getInstance()
++ boolean toggleDoublePoints()
++ boolean toggleDoublePoints(boolean)
++ void earnPoints(Customer,double)
++ void redeemPoints(Customer,double)
++ void cancelRedemption(Customer,double,double)
+}
+
+
+class com.binus.legacystore.factory.product.BookFactory {
+- InventoryManager manager
++ Product create(String,double)
++ Product create(String,double,double,int)
+}
+
+
+class com.binus.legacystore.entities.payments.CreditCardPayment {
+- Logger logger
++ boolean processPayment(Customer,double)
++ String asString()
++ boolean refundPayment(int,double)
+}
+
+
+interface com.binus.legacystore.entities.IPayment {
+~ boolean processPayment(Customer,double)
+~ String asString()
+~ boolean refundPayment(int,double)
+}
+
+class com.binus.legacystore.entities.Order {
+- int orderId
+- int customerId
+- Date orderDate
+- List<OrderItem> items
+- double subtotal
+- double discount
+- double shipping
+- double tax
+- double total
+- double redeemedTotal
+- IPayment paymentType
+- Shipping shippingMethod
+- OrderState status
+- boolean isGift
+- String giftMessage
+- String giftWrapType
+- String trackingNumber
+- Date shippedDate
+- Date deliveredDate
+- ICoupon couponCode
+- String salesPersonId
+- String internalNotes
+- double pointsEarned
+- double pointsToRedeem
++ void pay()
++ void ship()
++ void cancel()
++ void deliver()
++ int getOrderId()
++ void setOrderId(int)
++ int getCustomerId()
++ void setCustomerId(int)
++ Date getOrderDate()
++ void setOrderDate(Date)
++ List<OrderItem> getItems()
++ void addItem(OrderItem)
++ double getSubtotal()
++ void setSubtotal(double)
++ double getDiscount()
++ void setDiscount(double)
++ double getShipping()
++ void setShipping(double)
++ double getTax()
++ void setTax(double)
++ double getTotal()
++ void setTotal(double)
++ IPayment getPaymentType()
++ void setPaymentType(IPayment)
++ Shipping getShippingMethod()
++ void setShippingMethod(Shipping)
++ OrderState getStatus()
++ void setStatus(OrderState)
++ boolean isGift()
++ String getGiftMessage()
++ void setGiftMessage(String)
++ String getGiftWrapType()
++ void setGiftWrapType(String)
++ String getTrackingNumber()
++ void setTrackingNumber(String)
++ Date getShippedDate()
++ void setShippedDate(Date)
++ Date getDeliveredDate()
++ void setDeliveredDate(Date)
++ ICoupon getCouponCode()
++ void setCouponCode(ICoupon)
++ String getSalesPersonId()
++ void setSalesPersonId(String)
++ String getInternalNotes()
++ void setInternalNotes(String)
++ double getPointsToRedeem()
++ void setPointsToRedeem(double)
++ double getPointsEarned()
++ void setPointsEarned(double)
++ double getRedeemedTotal()
++ void setRedeemedTotal(double)
+}
+
+
+class com.binus.legacystore.entities.shipping.PickupShipping {
++ double weightCost(double)
++ String asString()
+}
+
+class com.binus.legacystore.entities.payments.CashPayment {
+- Logger logger
++ boolean processPayment(Customer,double)
++ String asString()
++ boolean refundPayment(int,double)
+}
+
+
+class com.binus.legacystore.ReportGenerator {
++ String generateSalesReport(Store)
++ String generateCustomerReport(Store)
++ String generateInventoryReport(Store)
++ String generateLoyaltyReport(Store)
+}
+
+class com.binus.legacystore.entities.coupon.NewUserCoupon {
++ double applyCoupon(double,Customer)
++ String getCode()
+}
+
+class com.binus.legacystore.managers.Store {
++ CustomerManager customerManager
++ OrderManager orderManager
++ InventoryManager productManager
++ void addCustomer(Customer)
++ void addProduct(Product)
++ Order createOrder(Cart)
++ boolean shipOrder(int,String)
++ boolean cancelOrder(int)
++ ArrayList<Order> getOrders()
++ ArrayList<Customer> getCustomers()
++ ArrayList<Product> getProducts()
+}
+
+
+class com.binus.legacystore.factory.customer.VIPFactory {
+- CustomerManager manager
++ Customer create(CustomerBuilder)
+}
+
+
+class com.binus.legacystore.template.report.LoyaltyReport {
+# String createHeader(Store)
+# String createBody(Store)
+}
+
+class com.binus.legacystore.factory.customer.CorpoFactory {
+- CustomerManager manager
++ Customer create(CustomerBuilder)
+}
+
+
+abstract class com.binus.legacystore.entities.Shipping {
+- String originCity
+- String destCity
+- String destCountry
+- boolean expedited
+- boolean insurance
+- double declaredValue
++ void setOrigin(String)
++ void setDest(String,String)
++ {abstract}double weightCost(double)
++ {abstract}String asString()
++ boolean isExpedited()
++ void setExpedited(boolean)
++ String getDestCountry()
++ String getDestCity()
++ String getOriginCity()
++ boolean isInsurance()
++ void setInsurance(boolean)
++ double getDeclaredValue()
++ void setDeclaredValue(double)
+}
+
+
+class com.binus.legacystore.helpers.PaymentProcessor {
++ {static} boolean processPayment(IPayment,Customer,double)
++ {static} boolean refundPayment(IPayment,int,double)
+}
+
+class com.binus.legacystore.entities.customers.RegulerCustomer {
++ double getDiscount(double)
++ String getLabel()
++ double earnablePoints(double)
+}
+
+class com.binus.legacystore.state.impl.PaidStatus {
+- Logger logger
+- LoyaltyPointsManager pointsManager
+- CustomerManager customerManager
++ void pay(Order)
++ void ship(Order)
++ void cancel(Order)
++ void deliver(Order)
++ double total(Order)
++ String asString()
+}
+
+
+abstract class com.binus.legacystore.entities.Product {
+- int productId
+- String name
+- String description
+- double price
+- double weight
+- int stockQuantity
+- String supplierName
+- String supplierContact
+- String supplierAddress
+- boolean isAvailable
+- boolean isFeatured
+- double discountPercent
+- String warehouseLocation
+- String oldSkuCode
++ String getCategoryLabel()
++ int getProductId()
++ void setProductId(int)
++ String getName()
++ void setName(String)
++ String getDescription()
++ void setDescription(String)
++ double getPrice()
++ void setPrice(double)
++ double getWeight()
++ void setWeight(double)
++ int getStockQuantity()
++ void setStockQuantity(int)
++ String getSupplierName()
++ void setSupplierName(String)
++ String getSupplierContact()
++ void setSupplierContact(String)
++ String getSupplierAddress()
++ void setSupplierAddress(String)
++ boolean isAvailable()
++ void setAvailable(boolean)
++ boolean isFeatured()
++ void setFeatured(boolean)
++ double getDiscountPercent()
++ void setDiscountPercent(double)
++ String getWarehouseLocation()
++ void setWarehouseLocation(String)
++ String getOldSkuCode()
++ void setOldSkuCode(String)
+}
+
+
+class com.binus.legacystore.entities.shipping.ExpressShipping {
++ double weightCost(double)
++ String asString()
+}
+
+class com.binus.legacystore.managers.InventoryManager {
+- {static} InventoryManager instance
+- List<Product> products
+- int nextElectronic
+- int nextBook
+- int nextClothing
+- int nextFood
+- int nextOther
++ {static} InventoryManager getInstance()
++ {static} InventoryManager getInstance(List<Product>)
++ Product findById(int)
++ Product findByName(String)
++ void addProduct(Product)
++ boolean isInStock(int,int)
++ void reduceStock(int,int)
++ void restoreStock(int,int)
++ int getStockLevel(int)
++ ArrayList<Product> getAllProducts()
++ int getNextElectronic()
++ int getNextBook()
++ int getNextClothing()
++ int getNextFood()
++ int getNextOther()
++ int getNewElectronic()
++ int getNewBook()
++ int getNewClothing()
++ int getNewFood()
++ int getNewOther()
+}
+
+
+abstract class com.binus.legacystore.entities.Customer {
+- int id
+- String name
+- String email
+- String phoneNumber
+- String street
+- String city
+- String postalCode
+- String country
+- double totalSpent
+- int yearJoined
+- boolean isActive
+- String notes
+- String referralSource
+- String taxId
+- String contactPerson
+- double loyaltyPoint
+- double previouslyEarnedPoint
+- double previouslyRedeemedPoint
+- List<Integer> orderHistory
++ double getDiscount(double)
++ String getLabel()
++ int getId()
++ void setId(int)
++ String getName()
++ void setName(String)
++ String getEmail()
++ void setEmail(String)
++ String getPhoneNumber()
++ void setPhoneNumber(String)
++ void setLocation(String,String,String,String)
++ void setAddress(String,String,String,String)
++ String getStreet()
++ String getCity()
++ String getPostalCode()
++ String getCountry()
++ double getTotalSpent()
++ void setTotalSpent(double)
++ int getYearJoined()
++ void setYearJoined(int)
++ boolean isActive()
++ void setActive(boolean)
++ String getNotes()
++ void setNotes(String)
++ String getReferralSource()
++ void setReferralSource(String)
++ ArrayList<Integer> getOrderHistory()
++ void addHistory(Integer)
++ void removeHistory(Integer)
++ {abstract}double earnablePoints(double)
++ double getLoyaltyPoint()
++ void reverseOrderPoints(double,double)
++ void addPoints(double)
++ void redeemPoints(double)
++ double getPreviouslyEarnedPoint()
++ double getPreviouslyRedeemedPoint()
+}
+
+
+class com.binus.legacystore.state.impl.PendingStatus {
+- Logger logger
+- LoyaltyPointsManager pointsManager
++ void pay(Order)
++ void ship(Order)
++ void cancel(Order)
++ void deliver(Order)
++ double total(Order)
++ String asString()
+}
+
+
+class com.binus.legacystore.helpers.LoyaltyCalculator {
++ {static} double redeemablePoints(double,double)
++ {static} double calculatePointsDisc(double,double)
+}
+
+class com.binus.legacystore.factory.product.FoodFactory {
+- InventoryManager manager
++ Product create(String,double)
++ Product create(String,double,double,int)
+}
+
+
+class com.binus.legacystore.BaseNotifier {
+# boolean scheduledDelivery
+# long deliveryDelayMs
++ void notifyRecipient(String,String)
++ boolean sendThroughChannel(String,String)
++ void scheduleDelivery(long)
++ boolean isScheduled()
+}
+
+
+class com.binus.legacystore.helpers.OrderQuery {
++ {static} double queryTax(OrderResult,double)
++ {static} double queryDiscount(Customer,OrderResult,ICoupon)
++ {static} double queryShipping(Cart,OrderResult)
+}
+
+class com.binus.legacystore.factory.product.ElectroFactory {
+- InventoryManager manager
++ Product create(String,double)
++ Product create(String,double,double,int)
+}
+
+
+class com.binus.legacystore.template.report.CustomerReport {
+# String createHeader(Store)
+# String createBody(Store)
+}
+
+class com.binus.legacystore.entities.coupon.Diskon10Coupon {
++ double applyCoupon(double,Customer)
++ String getCode()
+}
+
+class com.binus.legacystore.entities.coupon.Diskon20Coupon {
++ double applyCoupon(double,Customer)
++ String getCode()
+}
+
+class com.binus.legacystore.entities.products.ClothingProduct {
++ String getCategoryLabel()
+}
+
+class com.binus.legacystore.entities.customers.VIPCustomer {
++ double getDiscount(double)
++ String getLabel()
++ double earnablePoints(double)
+}
+
+abstract class com.binus.legacystore.template.ReportGenerator {
++ String generate(Store)
+# {abstract}String createHeader(Store)
+# {abstract}String createBody(Store)
+}
+
+class com.binus.legacystore.entities.shipping.FreeshipShipping {
++ double weightCost(double)
++ String asString()
+}
+
+interface com.binus.legacystore.entities.ICoupon {
+~ double applyCoupon(double,Customer)
+~ String getCode()
+}
+
+interface com.binus.legacystore.state.OrderState {
+~ void pay(Order)
+~ void ship(Order)
+~ void cancel(Order)
+~ void deliver(Order)
+~ double total(Order)
+~ String asString()
+}
+
+class com.binus.legacystore.state.impl.CanceledStatus {
+- Logger logger
++ void pay(Order)
++ void ship(Order)
++ void cancel(Order)
++ void deliver(Order)
++ double total(Order)
++ String asString()
+}
+
+
+interface com.binus.legacystore.factory.ICFactory {
+~ Customer create(CustomerBuilder)
+}
+
+class com.binus.legacystore.params.CartBuilder {
+- Customer customer
+- HashMap<Product,Integer> items
+- ICoupon coupon
+- Shipping shipping
+- IPayment payment
+- String giftMessage
+- CustomerManager customerManager
+- InventoryManager inventoryManager
+- long pointsToRedeem
++ CartBuilder setCustomer(int)
++ CartBuilder setCustomer(Customer)
++ CartBuilder addItem(Product,Integer)
++ CartBuilder addItem(int,Integer)
++ CartBuilder addItem(String,Integer)
++ CartBuilder removeItem(Product)
++ CartBuilder removeItem(int)
++ CartBuilder setCoupon(ICoupon)
++ CartBuilder setShipping(Shipping)
++ CartBuilder setPayment(IPayment)
++ CartBuilder setGiftMessage(String)
++ CartBuilder redeemPoints(long)
++ Cart createCart()
+}
+
+
+class com.binus.legacystore.template.report.SalesReport {
+# String createHeader(Store)
+# String createBody(Store)
+}
+
+class com.binus.legacystore.entities.coupon.FreeshipCoupon {
++ double applyCoupon(double,Customer)
++ String getCode()
+}
+
+abstract class com.binus.legacystore.template.PrintGenerator {
++ String generate(Order,Customer)
+# {abstract}String createHeader(Order,Customer)
+# {abstract}String createBody(Order,Customer)
+}
+
+class com.binus.legacystore.entities.products.BookProduct {
++ String getCategoryLabel()
+}
+
+class com.binus.legacystore.Main {
++ {static} void main(String[])
+}
+
+class com.binus.legacystore.template.print.ReceiptGenerator {
+# String createHeader(Order,Customer)
+# String createBody(Order,Customer)
+}
+
+class com.binus.legacystore.params.CustomerBuilder {
+- int id
+- String name
+- String email
+- String phoneNumber
+- String street
+- String city
+- String postalCode
+- String country
+- String notes
+- String referralSource
+- String taxId
+- String contactPerson
++ CustomerBuilder setId(int)
++ CustomerBuilder setName(String)
++ CustomerBuilder setEmail(String)
++ CustomerBuilder setPhoneNumber(String)
++ CustomerBuilder setAddress(String,String,String,String)
++ CustomerBuilder setNotes(String)
++ CustomerBuilder setReferralSource(String)
++ CustomerBuilder setCorpInfo(String,String)
++ CustomerBuilder setTaxId(String)
++ CustomerBuilder setContactPerson(String)
++ String getName()
++ String getEmail()
++ String getPhoneNumber()
++ String getStreet()
++ String getCity()
++ String getPostalCode()
++ String getCountry()
++ String getNotes()
++ String getReferralSource()
++ String getTaxId()
++ String getContactPerson()
++ int getId()
+}
+
+
+class com.binus.legacystore.managers.CustomerManager {
++ List<Customer> customers
+- int nextCustomerID
+- {static} CustomerManager instance
++ {static} CustomerManager getInstance()
++ void addCustomer(Customer)
++ Customer findCustomer(int)
++ ArrayList<Customer> getAllCustomers()
++ int getNext()
+}
+
+
+
+
+com.binus.legacystore.BaseNotifier <|-- com.binus.legacystore.Logger
+com.binus.legacystore.state.OrderState <|.. com.binus.legacystore.state.impl.ShippedStatus
+com.binus.legacystore.template.ReportGenerator <|-- com.binus.legacystore.template.report.InventoryReport
+com.binus.legacystore.factory.ICFactory <|.. com.binus.legacystore.factory.customer.RegulerFactory
+com.binus.legacystore.entities.Product <|-- com.binus.legacystore.entities.products.FoodProduct
+com.binus.legacystore.entities.IPayment <|.. com.binus.legacystore.entities.payments.BankTransferPayment
+com.binus.legacystore.entities.Shipping <|-- com.binus.legacystore.entities.shipping.RegularShipping
+com.binus.legacystore.entities.Customer <|-- com.binus.legacystore.entities.customers.MemberCustomer
+com.binus.legacystore.factory.ICFactory <|.. com.binus.legacystore.factory.customer.MemberFactory
+com.binus.legacystore.entities.IPayment <|.. com.binus.legacystore.entities.payments.EWalletPayment
+com.binus.legacystore.template.PrintGenerator <|-- com.binus.legacystore.template.print.InvoiceGenerator
+com.binus.legacystore.state.OrderState <|.. com.binus.legacystore.state.impl.DeliveredStatus
+com.binus.legacystore.entities.Shipping <|-- com.binus.legacystore.entities.shipping.OvernightShipping
+com.binus.legacystore.entities.Product <|-- com.binus.legacystore.entities.products.ElectronicProduct
+com.binus.legacystore.factory.IPFactory <|.. com.binus.legacystore.factory.product.ClothingFactory
+com.binus.legacystore.entities.ICoupon <|.. com.binus.legacystore.entities.coupon.VIPOnlyCoupon
+com.binus.legacystore.entities.Shipping <|-- com.binus.legacystore.entities.shipping.NormalShipping
+com.binus.legacystore.entities.Customer <|-- com.binus.legacystore.entities.customers.CorporateCustomer
+com.binus.legacystore.entities.ICoupon <|.. com.binus.legacystore.entities.coupon.Corporate5Coupon
+com.binus.legacystore.factory.IPFactory <|.. com.binus.legacystore.factory.product.BookFactory
+com.binus.legacystore.entities.IPayment <|.. com.binus.legacystore.entities.payments.CreditCardPayment
+com.binus.legacystore.entities.Shipping <|-- com.binus.legacystore.entities.shipping.PickupShipping
+com.binus.legacystore.entities.IPayment <|.. com.binus.legacystore.entities.payments.CashPayment
+com.binus.legacystore.entities.ICoupon <|.. com.binus.legacystore.entities.coupon.NewUserCoupon
+com.binus.legacystore.factory.ICFactory <|.. com.binus.legacystore.factory.customer.VIPFactory
+com.binus.legacystore.template.ReportGenerator <|-- com.binus.legacystore.template.report.LoyaltyReport
+com.binus.legacystore.factory.ICFactory <|.. com.binus.legacystore.factory.customer.CorpoFactory
+com.binus.legacystore.entities.Customer <|-- com.binus.legacystore.entities.customers.RegulerCustomer
+com.binus.legacystore.state.OrderState <|.. com.binus.legacystore.state.impl.PaidStatus
+com.binus.legacystore.entities.Shipping <|-- com.binus.legacystore.entities.shipping.ExpressShipping
+com.binus.legacystore.state.OrderState <|.. com.binus.legacystore.state.impl.PendingStatus
+com.binus.legacystore.factory.IPFactory <|.. com.binus.legacystore.factory.product.FoodFactory
+com.binus.legacystore.factory.IPFactory <|.. com.binus.legacystore.factory.product.ElectroFactory
+com.binus.legacystore.template.ReportGenerator <|-- com.binus.legacystore.template.report.CustomerReport
+com.binus.legacystore.entities.ICoupon <|.. com.binus.legacystore.entities.coupon.Diskon10Coupon
+com.binus.legacystore.entities.ICoupon <|.. com.binus.legacystore.entities.coupon.Diskon20Coupon
+com.binus.legacystore.entities.Product <|-- com.binus.legacystore.entities.products.ClothingProduct
+com.binus.legacystore.entities.Customer <|-- com.binus.legacystore.entities.customers.VIPCustomer
+com.binus.legacystore.entities.Shipping <|-- com.binus.legacystore.entities.shipping.FreeshipShipping
+com.binus.legacystore.state.OrderState <|.. com.binus.legacystore.state.impl.CanceledStatus
+com.binus.legacystore.template.ReportGenerator <|-- com.binus.legacystore.template.report.SalesReport
+com.binus.legacystore.entities.ICoupon <|.. com.binus.legacystore.entities.coupon.FreeshipCoupon
+com.binus.legacystore.entities.Product <|-- com.binus.legacystore.entities.products.BookProduct
+com.binus.legacystore.template.PrintGenerator <|-- com.binus.legacystore.template.print.ReceiptGenerator
+@enduml
